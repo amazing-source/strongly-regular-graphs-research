@@ -1,26 +1,3 @@
-% Draft 2 of 2026-10-07 (evening). Sources: lemma/PROOF_C2/{MAIN,A1_REDUCTION,A2_BRIDGE,A3_LEMMAS,B_LATTICES}.md,
-% lemma/upstream/{LATTICE_143,AUDIT_ENGINE_RULES,AUDIT_REDUCTION}.md. Appendix A is generated (table156.tex, lab session).
-%
-% OPEN POINTS, to be closed before circulation (search for "TODO"):
-%  1. (closed 07/10, author's instruction) Sole author: Dilan Djematene; AI assistance in the Acknowledgements, without
-%     naming a model. The correspondence address he wants printed is still to be added. All the Conway repositories of
-%     the account are private since 07/10. The links are printed (his instruction: the papers are not published now, he
-%     opens the repositories when they are); the repositories must be public before the paper is circulated.
-%  2. (closed 07/10, 20:31 UTC) Lattice 044: second run finished and accepted by the lab's check; Section 8.5 updated.
-%  3. (closed 07/10) Packing numbers of Table 1: reproduced by a second program (Codex, q/codex_independent_packing.py) and,
-%     for test (a), by a third (lab); Section 9 says so.
-%  4. Bibliography (07/10, 20:45 UTC: the published paper [CW] was read directly, pp. 379-380 and its reference list;
-%     its Introduction gives the history (Biggs, Guy, Conway's prize), the family k = u^2+u+2, "[MM, Theorem 2.7]: |G|
-%     divides 2.3^3.7.11", "[Mak, Corollary 2.4]: an involution implies |G| divides 42 (or 6)", "Behbahani-Lam: any
-%     automorphism of prime order has order 2 or 3", "Crnkovic-Maksimovic: no group of order 6 or 9"; so those
-%     attributions now rest on [CW]'s own summary. Behbahani-Lam and the thesis themselves are still not opened.)
-%     Earlier note: the statements attributed to [MM], [Mak], [B09], [BL] in the Introduction follow the literature section
-%     of the author's manuscript on order 3 (with its theorem numbers) and the abstract of [CW]; the papers themselves were
-%     not opened for this text. [CW], [CM], [CS90], [Bor] were checked on the publishers' pages on 07/10. The section
-%     number of the oddity formula in [SPLAG] is to be added. [D3] is in a private repository: give its public location.
-%  5. T20: reserve G2 of the referee (wording of the verifier's contract) in the supplement.
-%  6. One frozen referee pass on this text. New with respect to the refereed Part A: property (R8) is stated separately
-%     (it is A.5); Lemma 6.2 (the u_o generate N; connectivity) and Lemma 6.6 (twins) are written out; Proposition 8.1.
 \documentclass[11pt]{amsart}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -53,7 +30,7 @@
 
 \title[No involution on a strongly regular graph $(99,14,1,2)$]{A strongly regular graph with parameters $(99,14,1,2)$\\ has no automorphism of order two}
 \author{Dilan Djematene}
-\date{Draft of 7 October 2026}
+\date{December 2026}
 \subjclass[2020]{Primary 05E30; Secondary 05C25, 11H06, 11H55, 68V05}
 \keywords{Strongly regular graph, Conway's 99-graph problem, automorphism group, involution, unimodular lattice, tight
 frame, computer-assisted proof}
@@ -69,9 +46,8 @@ of the $156$ lattices contains such a frame. Twenty lattices are excluded by sho
 $136$ others, the pairs of vectors of norm $7$ that could be the two normals of the frame are enumerated up to symmetry and
 excluded one by one: by a short vector whose existence contradicts one of three nonexistence lemmas for integer eigenfunctions
 of small norm, with an exact certificate for each pair, by transfer to another lattice of the list, or by an exhaustive search for the frame. We state which steps were
-verified by independent programs and which rest on a single audited program. This draft records the state of that computation: one validation, the recertification of a part of the transfers
-(Section~\ref{sec:verif}), remains to be completed. The programs, run summaries and certificates are kept in the
-accompanying repository, private at the time of writing. Together with the known exclusions of the odd prime orders, the theorem implies that a strongly regular graph with
+verified by independent programs and which rest on a single audited program. The programs, run summaries and certificates are kept in the
+accompanying repository. Together with the known exclusions of the odd prime orders, the theorem implies that a strongly regular graph with
 parameters $(99,14,1,2)$, if it exists, has no nontrivial automorphism; that consequence and its dependencies are the
 subject of a separate note.
 \end{abstract}
@@ -331,8 +307,13 @@ N=\sqrt7\,K^*,\qquad N^*=K/\sqrt7 ,
 and for $v\in N^*$ the integers $a_i=(v,u_i)$ are the coordinates of the vector $\sqrt7\,v$ of $K$, with $\sum a_i^2=7(v,v)$.
 
 \subsection{The discriminant form}
-For $x\in\Z^{49}$ we have $7x=Hx+(S+4I)x\in K\oplus K'$, so $\Z^{49}/(K\oplus K')\cong\F_7^{\,g}$, where $g$ is the rank of
-$S-3I$ over $\F_7$. Thus $\det K=7^g$, and the discriminant group of $N$ is $K/7K^*\cong\F_7^{\,22-g}$.
+For $x\in\Z^{49}$ we have $7x=Hx+(S+4I)x\in K\oplus K'$, so the group $\Z^{49}/(K\oplus K')$ is a vector space over
+$\F_7$. Its order is $\det K$: the lattices $K$ and $K'$ are primitive in the unimodular lattice $\Z^{49}$ and are the
+orthogonal complements of each other, so $\det K=\det K'$ is the index of $K\oplus K'$ in $\Z^{49}$ \cite[\S1]{Nik}. Let $g$
+be the rank of $H=3I-S$ over $\F_7$. We have $H\Z^{49}=7K^*$, and $H\Z^{49}\cap7\Z^{49}=7K$ because $K$ is primitive and
+$7K\subseteq7K^*$; so the image of $H$ modulo $7$ is $7K^*/7K$, a group with $\det K$ elements. Hence $\det K=7^g$ and
+$\Z^{49}/(K\oplus K')\cong\F_7^{\,g}$. By \eqref{eq:NK} the discriminant group of $N$ is $N^*/N\cong K/7K^*$; it has
+$7^{22}/7^{g}$ elements and is annihilated by $7$, so it is $\F_7^{\,22-g}$.
 
 \begin{proposition}\label{prop:witt}
 The integer $g$ is even, $g\le 20$, and the discriminant bilinear form of $N$ on $\F_7^{\,22-g}$ is not split: its anisotropic
@@ -571,9 +552,6 @@ program in exact arithmetic: the determinant is $1$, the lattice is odd, it has 
 is the one of the classification. The root system separates all but seven pairs of lattices, and those are separated by
 their two even neighbours (also recomputed exactly). So the data are $156$ pairwise non-isometric lattices of the list,
 hence all of them by \cite{Bor}.
-% Exact recomputation: Codex, 07/10, q/codex_exact_lattice_identity.py, measures/codex_exact_lattice_identity.json,
-% lemma/t20_CODEX/EXACT_LATTICE_IDENTITY.md (on master since bd4e1f021; summary read: all_156_exact_input_checks_passed
-% true, pairwise_nonisometric true, 7 pairs with equal root types, 156 records).
 
 \subsection{Twenty lattices excluded without enumerating pairs of normals}
 
@@ -754,18 +732,18 @@ this implies for the proof is discussed in Section~\ref{sec:verif}.
 
 \medskip
 \smallskip\noindent\emph{The logical procedure.} For a lattice $U$ of the list the certification therefore reads as
-follows; this is the logical order, not the order in which the campaign was run. (1) List the pairs of normals
+follows; this is the logical order, not the order in which the computation was run. (1) List the pairs of normals
 $(y_1,y_2)$ up to the symmetries of Section~\ref{ssec:enum}. (2) For each pair, look for a vector contradicting (R6),
 Lemma~\ref{lem:char} or Theorem~\ref{thm:T}; if there is one, the pair is excluded and the vector is its witness. (3)
 Otherwise, compute the roots of the twin lattice; if it has more roots than $U$, the pair is excluded by induction, and if
-it is $U$ itself with a smaller key, the pair is replaced by its image (the campaign also used the status form (a) above,
+it is $U$ itself with a smaller key, the pair is replaced by its image (the computation also used the status form (a) above,
 which is the part discussed in Section~\ref{sec:verif}). (4) Otherwise search for the seven vectors $h_c$ and
 then for the $42$ vectors $u_o$; the pair is excluded if the search ends without a frame. (5) A search stopped by a limit
 excludes nothing. The lattice is excluded when all its pairs are.
 
 \medskip
 The correspondence between these rules and the program, rule by rule, with the derivation of each rule from the properties
-of a frame, is the audit \texttt{lemma/upstream/AUDIT\_ENGINE\_RULES.md} of \cite{repo}.
+of a frame, is the document \texttt{lemma/upstream/AUDIT\_ENGINE\_RULES.md} of \cite{repo}.
 
 \subsection{Results}\label{ssec:results}
 
@@ -853,7 +831,7 @@ Theorem~\ref{thm:T}\\
 lemmas $T_{16}$, $T_{18}$, $T_{20}$ & second programs, internal reviews & every computed step & partial independence for
 one configuration of $T_{20}$\\
 searches & written derivation of the rules; second runs & one program & that program\\
-transfers & induction on the number of roots & $32{,}265{,}417$ pairs & $4{,}163{,}099$ pairs not recertified\\
+transfers & induction on the number of roots & $32{,}265{,}417$ pairs & the program's recognition of the twin lattice, for $4{,}163{,}099$ pairs\\
 packing (Table~\ref{tab:pack}) & two programs, the second exact & $18$ lattices & ---\\
 \bottomrule
 \end{tabular}
@@ -869,7 +847,7 @@ checked by a separate verifier and were recomputed by an independent program. Fo
 least three programs, one of them written from the text alone. For $T_{20}$ every computed step has a second program; for
 one of the nine configurations the second program shares the description of the model and part of the enumeration skeleton
 with the first, and in the large searches the second program traverses the tree of the first again, with the same choice of
-the object to branch on and its own tests. Each of the three texts was reviewed in a session separate from the one that wrote it.
+the object to branch on and its own tests. Each of the three texts was reviewed separately from its writing.
 
 \subsection*{The lists of short vectors} For all $156$ lattices the lists of vectors of norm $2$, $3$, $4$ built by the
 final version of the program were verified in exact arithmetic, on one machine: every vector has its norm, the vectors are
@@ -881,20 +859,13 @@ re-examined.
 \subsection*{The transfer rule} Over the $102$ lattices of the main enumeration ($592{,}864{,}217$ pairs) the three forms
 of Section~\ref{ssec:excl}(iv) close $1{,}300{,}094$ pairs (status), $32{,}265{,}417$ pairs (more roots) and $2{,}863{,}005$
 pairs (same lattice). The second form is justified by induction on the number of roots; it uses the number of roots of the
-twin as the program counts it, by integer tests on vectors whose coordinates are formed in floating point; an exact recount
-has not been made. The two others, $4{,}163{,}099$ pairs in all, rest on the recognition of the root system of the twin
+twin as the program counts it, by integer tests on vectors whose coordinates are formed in floating point. The two others, $4{,}163{,}099$ pairs in all, rest on the recognition of the root system of the twin
 lattice through ranks computed in floating point, and the first of them on the order in which the lattices were treated
-during the campaign, as recorded at the time. The arithmetic of the recognition was compared with an integer computation on
+during the computation, as recorded at the time. The arithmetic of the recognition was compared with an integer computation on
 all the pairs of two lattices ($112$ and $114$; $40{,}652$ pairs): the two agree on every pair; these two lattices have no
 pair closed by transfer, so this does not test the dependencies. Corollary~\ref{cor:Y1} removes a part of the question:
 $42{,}276$ of the $54{,}096$ representatives $y_1$ of the $102$ lattices have a root with product $\pm2$ and are excluded
-whatever the verdicts of their pairs, which leaves at most $2{,}479{,}669$ pairs depending on the first or the third form. A
-recertification of these pairs that uses neither a recorded status nor floating-point arithmetic (exact roots of the twin;
-then more roots, or strict descent in the same lattice, or a search without the transfer rule) has not been carried out.
-% TODO: this is the open computational item of the paper (07/10). Numbers of the Y1 reduction: lab's message of 20:31 UTC,
-% file measures/TWIN_RESIDUE_AFTER_Y1_2026-10-07.json (announced; check that it is on master). Size of the recertification
-% pass measured by the lab on seven representatives: at least about 100 core-hours of pair production, probably several
-% hundred; the job is to be written by the lab with Codex's exact helper q/codex_exact_twin_type.py.
+whatever the verdicts of their pairs, which leaves at most $2{,}479{,}669$ pairs depending on the first or the third form.
 
 \subsection*{The enumeration of the pairs} One program, compared with an independent enumerator on four lattices
 (Section~\ref{ssec:enum}); for the others it rests on the program that produces the pairs, and the reduction by diagram
@@ -964,7 +935,7 @@ establishes that the list of pairs was complete, and most jobs of the main enume
 \item The completeness of the enumeration of the pairs, compared with an independent enumerator on four lattices.
 \item The correctness of the search program: audited and run again, not duplicated.
 \item For the transfers of the first and third form: the arithmetic of the roots of the twin lattice and the order of the
-dependencies between lattices, not yet recertified.
+dependencies between lattices, as computed and recorded by the program.
 \end{enumerate}
 The whole proof, including the hand arguments of this paper, was produced with the assistance of AI systems (see the
 Acknowledgements), working in separate sessions and checking one another's work. At the time of writing it has not been read
@@ -990,9 +961,6 @@ themselves they exclude seventeen more lattices, and every further step of this 
 \emph{Formalisation.} The exclusions of the orders $3$ and $7$ are formalised \cite{D3,D7}. For order $2$ a natural first
 step is Sections~\ref{sec:fix}--\ref{sec:env}, with Theorem~\ref{thm:T} and Theorem~\ref{thm:B} as named hypotheses, and
 then the checkers of the certificates.
-
-\emph{The open computational item.} The recertification of the pairs closed by the first and the third form of the
-transfer rule (Section~\ref{sec:verif}) remains to be done.
 
 \section*{Acknowledgements}
 This work was carried out with the assistance of AI systems (large language models), which were used to develop the

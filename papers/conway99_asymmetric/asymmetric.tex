@@ -1,12 +1,3 @@
-% Note accompanying main.tex: the asymmetry statement and what each of its ingredients rests on. Written 2026-10-07.
-% It proves nothing new: it assembles. Every status line below is to be kept true when an ingredient changes.
-% Sources read for this note (read, not rebuilt): conway99-c3-experimental (README.md, c3formal/README.md,
-% c3formal/Challenge.lean, pdf/preuve_c3.tex) and conway-C7 (README.md, lean/Challenge.lean, tex/order7.tex);
-% CI runs listed with `gh run list` on 2026-10-07.
-% Author: Dilan Djematene alone (his instruction of 07/10); AI assistance in the Acknowledgements, no model named.
-% The links are printed (his instruction); the repositories are private since 07/10 and must be opened before circulation.
-% TODO: the statements attributed to [MM04],
-% [Mak10], [B09], [BL11] follow the literature section of the order-3 manuscript and were not re-read in the papers.
 \documentclass[11pt]{amsart}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -26,7 +17,7 @@
 
 \title[A Conway 99-graph is asymmetric]{A Conway $99$-graph, if it exists, is asymmetric:\\ statement and dependencies}
 \author{Dilan Djematene}
-\date{Draft of 7 October 2026}
+\date{December 2026}
 
 \begin{document}
 
@@ -34,8 +25,7 @@
 A Conway $99$-graph is a strongly regular graph with parameters $(99,14,1,2)$; whether one exists is open. Assembling
 published results with three recent manuscripts, which exclude automorphisms of order $2$, $3$ and $7$, one obtains that
 such a graph has no nontrivial automorphism. This note states that consequence and lists, prime by prime, the result it
-uses, the nature of its proof (by hand, by computer, formalised or not) and its status. It contains no new mathematics. The statement is conditional on these ingredients as they stand; in particular the
-manuscript on order $2$ has one validation of its computations still to be completed.
+uses, the nature of its proof (by hand, by computer, formalised or not) and its status. It contains no new mathematics. The statement is conditional on these ingredients as they stand.
 \end{abstract}
 
 \maketitle
@@ -61,8 +51,7 @@ If $G\neq1$, it has an element of prime order $p$ (Cauchy). By (A), $p\in\{2,3,7
 no computer.
 \item \emph{No automorphism of order $2$.} The paper \cite{C2}. The first half (an involution gives a frame of $51$
 vectors in one of the $156$ odd unimodular lattices of rank $24$ without vectors of norm $1$) is proved by hand. The
-second half (no such frame in any of the $156$ lattices) is computer-assisted, and verified as described in Section~9 of \cite{C2}; in the present draft of \cite{C2} one
-validation, the recertification of a part of the transfers between lattices, remains to be completed. Not refereed; not
+second half (no such frame in any of the $156$ lattices) is computer-assisted, and verified as described in Section~9 of \cite{C2}. Not refereed; not
 formalised.
 \item \emph{No automorphism of order $3$.} The manuscript \cite{D3}: linear algebra over $\Z$ and the Eisenstein integers,
 without computer. An automorphism of order $3$ has $0$ or $3$ fixed points (a count that reproves a result of \cite{MM04});

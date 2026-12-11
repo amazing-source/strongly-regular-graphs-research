@@ -1,10 +1,25 @@
 # Strongly Regular Graphs Research
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23305123.svg)](https://doi.org/10.5281/zenodo.23305123)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23305122.svg)](https://doi.org/10.5281/zenodo.23305122)
 
 Research manuscripts by **Dilan Djematene** ([ORCID 0009-0009-2947-7746](https://orcid.org/0009-0009-2947-7746)), with their LaTeX sources, PDFs, graph data, and executable verification material.
 
 **Status: research manuscripts awaiting independent review.** The results below are the claims of the manuscripts. The included verification programs reproduce the public finite checks described below; some Conway computations and formal proofs are available separately from the author. These checks do not replace independent review of the proofs, novelty, or literature context. The existence of a strongly regular graph with parameters `(99,14,1,2)` remains open.
+
+## New in December 2026
+
+| Paper | Main claims | Files |
+| --- | --- | --- |
+| *Graphs of maximal asymmetry and a guess of Erdős and Rényi* | Erdős and Rényi (1963) proved `A(G) ≤ ⌊(n−1)/2⌋` for the degree of asymmetry of a graph on `n` vertices and guessed that equality never holds. Equality holds for a graph on 18 vertices (the smallest possible order), for the asymmetric strongly regular graphs on 25, 26 and 29 vertices, and for almost every graph in the switching class of a symmetric conference matrix of order at least 2¹³. Analogous bounds for tournaments. Second part: asymmetric strongly regular graphs (census, `A(G) = σ(G)` for Latin square graphs and block graphs of Steiner triple systems, the 4-vertex condition). | [PDF](papers/asymmetry/graphs_of_maximal_asymmetry.pdf) · [LaTeX](papers/asymmetry/graphs_of_maximal_asymmetry.tex) · record and supplement: [doi:10.5281/zenodo.25063406](https://doi.org/10.5281/zenodo.25063406) |
+| *Eight strongly regular graphs with parameters (243,22,1,2)* | Eight pairwise non-isomorphic graphs, seven of them new; four are cyclic 3-fold covers of the Brouwer–Haemers graph. A strongly regular graph with λ = 1, μ = 2 and a regular spread has 9 or 243 vertices. All eight embed in AG(5,3) with their triangles as affine lines. The seven new graphs are counterexamples to two conjectures of Reimbayev. Replaces the manuscript on the second graph listed below. | [PDF](papers/srg243_eight/srg243_eight.pdf) · [LaTeX](papers/srg243_eight/srg243_eight.tex) · [Supplement](papers/srg243_eight/supplement) · record: [doi:10.5281/zenodo.25077279](https://doi.org/10.5281/zenodo.25077279) |
+
+[`results/vc_dimension/`](results/vc_dimension): among the 18 strongly regular graphs with parameters (50,21,8,9) in
+Spence's list, one has VC-dimension 4 and the other seventeen have VC-dimension 5. Byrne, Byrne and Cioabă
+(arXiv:2609.10330, Problem 41) ask for two strongly regular graphs with the same parameters and different
+VC-dimensions. The note and the program are included.
+
+In the same month the manuscripts on order 2, on order 7 and on the 7-rank, and the assembly note, were revised
+for exposition.
 
 ## Conway's 99-graph: the automorphism group
 
@@ -43,7 +58,7 @@ a classification of all possible Hoffman coclique designs.
 
 | Paper | Main claims | Files |
 | --- | --- | --- |
-| *A second strongly regular graph with parameters (243,22,1,2)* | Constructs a graph not isomorphic to the Berlekamp–van Lint–Seidel graph; gives its automorphism group and local grid counts; presents a counterexample to Reimbayev's hexagon conjecture and a rigidity result for nontrivial Godsil–McKay switching. | [PDF](papers/srg243_second/srg243_second.pdf) · [LaTeX](papers/srg243_second/srg243_second.tex) · [Ancillary files](papers/srg243_second/anc/) |
+| *A second strongly regular graph with parameters (243,22,1,2)* (superseded by the eight-graph paper above) | Constructs a graph not isomorphic to the Berlekamp–van Lint–Seidel graph; gives its automorphism group and local grid counts; presents a counterexample to Reimbayev's hexagon conjecture and a rigidity result for nontrivial Godsil–McKay switching. | [PDF](papers/srg243_second/srg243_second.pdf) · [LaTeX](papers/srg243_second/srg243_second.tex) · [Ancillary files](papers/srg243_second/anc/) |
 | *A 2-adic nonexistence condition for strongly regular graphs* | Derives a feasibility condition from integral eigenvalue lattices; applies it to 35 parameter sets marked open in a September 2026 table snapshot, an infinite negative Latin square type family, and `pg(14,14,4)`. | [PDF](papers/s5_2adic/s5_2adic.pdf) · [LaTeX](papers/s5_2adic/s5_2adic.tex) · [Verifier](papers/s5_2adic/verify_s5.py) |
 | *On the 7-rank of a putative strongly regular graph with parameters (99,14,1,2)* | Proves that `rank₇(A − 3I)` is odd and lies between 23 and 43; an additional finite computation raises the lower bound to 25. Gives an exact local Schur complement formula and star-rank formula. | [PDF](papers/rank7/rank7.pdf) · [LaTeX](papers/rank7/rank7.tex) · [Verifier](papers/rank7/verify_rank7.py) |
 
@@ -140,20 +155,22 @@ python reproduction/rank7/verify_unit_propagation.py
 
 ## Building the manuscripts
 
-The supplied PDFs are the original manuscript versions. To build separate copies, install a TeX distribution with `amsart`, `amsmath`, `amssymb`, `booktabs`, `hyperref`, `tikz`, `cleveref` and French `babel` support, then run:
+To build separate copies, install a TeX distribution with `amsart`, `amsmath`, `amssymb`, `booktabs`, `hyperref`, `tikz`, `cleveref` and French `babel` support, then run:
 
 ```bash
 mkdir -p build
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/srg243_second/srg243_second.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/s5_2adic/s5_2adic.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/rank7/rank7.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/asymmetry/graphs_of_maximal_asymmetry.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/srg243_eight/srg243_eight.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/conway99_asymmetric/asymmetric.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/conway99_order3/preuve_c3.tex
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/conway99_order7/order7.tex
 (cd papers/conway99_order2 && pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=../../build order2.tex)  # uses table156.tex
 ```
 
-Run each command twice to resolve references. The manuscripts use `\today`, so rebuilding may change the displayed date. All bibliographies are embedded in the LaTeX sources; no separate bibliography database or external figures are needed.
+Run each command twice (three times for the two December papers) to resolve references. Some manuscripts use `\today`, so rebuilding may change the displayed date. All bibliographies are embedded in the LaTeX sources; no separate bibliography database or external figures are needed.
 
 ## Contents and provenance
 
@@ -163,6 +180,11 @@ can be checked. The Conway manuscripts and graph-family data were added in the s
 [11 October publication commit](https://github.com/amazing-source/strongly-regular-graphs-research/commit/6711f1802a8dbe24c268ae6a7201967142735e56).
 The repository starts with its own publication history.
 
+**December 2026 (v1.1).** The two papers and the note listed under "New in December 2026" were added. The
+manuscripts on order 2, order 7 and the 7-rank and the assembly note were revised for exposition; the commit
+history shows every change. The hashes recorded in `PROVENANCE.json` for `rank7.tex` and `rank7.pdf` are those of
+the October files, which remain available at tag `v1.0`.
+
 Additional material is limited to reproducibility dependencies:
 
 - `data/brouwer/`: the 26 historical HTML table pages required by the 2-adic verifier. These are reference data, credited to A. E. Brouwer's [strongly regular graph tables](https://aeb.win.tue.nl/graphs/srg/srgtab.html), rather than experimental run logs.
@@ -170,7 +192,7 @@ Additional material is limited to reproducibility dependencies:
 - `reproduction/srg243_second/`: the original triangle switching implementation and a driver that uses the published edge lists and portable dependencies.
 - `reproduction/verify_all.py`: an assertion-based runner for the documented checks.
 
-The mathematical content of the papers has not been changed. Their existing acknowledgements of assistance from Claude (Anthropic) are retained. For the four Conway 99-graph documents, the only changes from the author's private originals are: the author line (AI assistance is declared in a dedicated section of each text instead), links to private repositories replaced by "available on request", and, for the order-3 text, a font package so that it compiles with pdfLaTeX. Computational checks support the stated finite results; the general lattice arguments, switching rigidity proof, and claims of novelty remain subject to independent mathematical review. Corrections and reproducible review findings are welcome through GitHub issues.
+In the October release (v1.0) the mathematical content of the papers was not changed. Their existing acknowledgements of assistance from Claude (Anthropic) are retained. For the four Conway 99-graph documents, the only changes from the author's private originals are: the author line (AI assistance is declared in a dedicated section of each text instead), links to private repositories replaced by "available on request", and, for the order-3 text, a font package so that it compiles with pdfLaTeX. Computational checks support the stated finite results; the general lattice arguments, switching rigidity proof, and claims of novelty remain subject to independent mathematical review. Corrections and reproducible review findings are welcome through GitHub issues.
 
 ## License and citation
 
@@ -178,10 +200,19 @@ The author's material is licensed under [CC BY 4.0](LICENSE.md). The exception i
 `data/brouwer/`. Each release of this repository is archived on Zenodo with a permanent DOI. Please cite:
 
 > D. Djematene, *Strongly regular graphs: the automorphism group of a Conway 99-graph, new graphs with parameters
-> (243,22,1,2), and a 2-adic feasibility condition*, version v1.0, Zenodo, 11 October 2026.
-> [doi:10.5281/zenodo.23305123](https://doi.org/10.5281/zenodo.23305123)
+> (243,22,1,2), and a 2-adic feasibility condition*, Zenodo, 2026.
+> [doi:10.5281/zenodo.23305122](https://doi.org/10.5281/zenodo.23305122)
 
-All versions: [doi:10.5281/zenodo.23305122](https://doi.org/10.5281/zenodo.23305122).
+This DOI resolves to the latest version; version v1.0 of 11 October 2026 is
+[doi:10.5281/zenodo.23305123](https://doi.org/10.5281/zenodo.23305123).
+
+The two December 2026 papers also have their own records:
+
+> D. Djematene, *Graphs of maximal asymmetry and a guess of Erdős and Rényi*, Zenodo, 11 December 2026.
+> [doi:10.5281/zenodo.25063406](https://doi.org/10.5281/zenodo.25063406)
+
+> D. Djematene, *Eight strongly regular graphs with parameters (243,22,1,2)*, Zenodo, 11 December 2026.
+> [doi:10.5281/zenodo.25077279](https://doi.org/10.5281/zenodo.25077279)
 
 ## Author and contact
 

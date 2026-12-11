@@ -1,0 +1,1250 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks,pdftitle={Eight strongly regular graphs with parameters (243,22,1,2)},pdfauthor={Dilan Djematene}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{computation}[theorem]{Computation}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\srg}{\mathrm{srg}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\Cay}{\mathrm{Cay}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\G}{\Gamma}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\setlength{\emergencystretch}{2em}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+
+\title[Eight strongly regular graphs with parameters $(243,22,1,2)$]{Eight strongly regular graphs with parameters $(243,22,1,2)$}
+\author{Dilan Djematene}
+\email{dilandjematene@gmail.com}
+\thanks{ORCID: 0009-0009-2947-7746}
+\subjclass[2020]{05E30 (primary); 05C25, 51E20, 94B25 (secondary)}
+\keywords{strongly regular graph, Berlekamp--van Lint--Seidel graph, Brouwer--Haemers graph, partial quadrangle,
+covering graph, ternary Golay code}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+The Berlekamp--van Lint--Seidel graph was for fifty years the only known strongly regular graph with parameters
+$(243,22,1,2)$. We describe eight pairwise non-isomorphic graphs with these parameters, seven of them found in
+October 2026. Four of the eight have a \emph{regular spread}, a partition of the vertices into triangles any two of
+which are joined by $0$ or $3$ edges; they are cyclic $3$-fold covers of the Brouwer--Haemers graph, and we give
+the voltages explicitly. The other four have no regular spread; one of them is a Cayley graph of a non-abelian
+group of order $243$, and the least symmetric ones have an automorphism group of order $108$.
+
+We prove that a strongly regular graph with $\lambda=1$, $\mu=2$ and a regular spread has $9$ or $243$ vertices, and
+that its quotient is then a triangle or the Brouwer--Haemers graph. As a by-product there are at least four
+distance-regular graphs with intersection array $\{20,18,4,1;1,2,18,20\}$. All eight graphs can be embedded
+bijectively in the affine space $\AG(5,3)$ so that their triangles become affine lines, although only the
+Berlekamp--van Lint--Seidel graph is a translation graph. We test published conjectures on the eight graphs: the
+seven new graphs are counterexamples to two conjectures of Reimbayev on the numbers of induced hexagons and
+heptagons; all eight have no induced $3\times3$ grid minus an edge, as Lou and Murin proved for parameters
+$(99,14,1,2)$; all have VC-dimension~$3$; and the seven new graphs satisfy the $5$-vertex condition but not the
+$6$-vertex condition. Statements that rest on computation are marked as such, and the programs are supplied.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{strongly regular graph} with parameters $(v,k,\lambda,\mu)$, for short an $\srg(v,k,\lambda,\mu)$, is a
+$k$-regular graph on $v$ vertices, neither complete nor empty, in which two distinct vertices have $\lambda$ common
+neighbours if they are adjacent and $\mu$ if they are not. This paper is about the case $\lambda=1$, $\mu=2$.
+Berlekamp, van Lint and Seidel~\cite{BvLS} showed that such a graph has
+\[
+(v,k)\in\{(9,4),\ (99,14),\ (243,22),\ (6273,112),\ (494019,994)\}
+\]
+(see also \cite[\S10.55]{BvM} and Section~\ref{sec:prelim}). The first is the $3\times3$ grid. For $(99,14,1,2)$,
+existence is a well-known open problem popularised by Conway~\cite{Con}; nothing is known for the last two. For
+$(243,22,1,2)$ Berlekamp, van Lint and Seidel constructed a graph from the perfect ternary Golay code, which we call
+\emph{BvLS}. It is a rank~$3$ graph with automorphism group $3^5{:}(2\times M_{11})$, and it is the only rank~$3$
+graph with these parameters \cite[\S10.55]{BvM}. Whether it is the only graph with these parameters remained
+undecided; Zaw~\cite{Zaw} wrote in 2020 that ``its uniqueness as well as the existence of graphs for the other
+three parameter tuples remain undecided''. For Cayley graphs of abelian groups, a theorem of Arasu, Jungnickel, Ma
+and Pott~\cite{AJMP} implies that a strongly regular Cayley graph with $\lambda=1$, $\mu=2$ has $9$ or $243$
+vertices. For the different family of strongly regular graphs with $\lambda=1$ and parameters
+$((n^2+3n-1)^2,\,n^2(n+3),\,1,\,n(n+1))$, Bondarenko and Radchenko~\cite{BR} obtained a complete classification: the
+$3\times 3$ grid, the Brouwer--Haemers graph $\srg(81,20,1,6)$ and the Games graph $\srg(729,112,1,20)$.
+
+In October 2026 the author found, with substantial help from AI systems (see the statement at the end), a second
+graph with parameters $(243,22,1,2)$, then two more, and then four more. The first four were announced in
+\cite{Zen}, and Brouwer's table~\cite{Btab} now lists the parameters as ``not unique''. The present paper is the
+first complete account. It replaces an unpublished manuscript on the second graph alone.
+
+\subsection*{Results}
+Throughout, a \emph{line} of a graph with $\lambda=1$ is a triangle; every edge lies on exactly one line.
+
+\begin{definition}\label{def:spread}
+Let $\G$ be a graph with $\lambda=1$. A \emph{regular spread} of $\G$ is a partition of the vertex set into lines
+such that any two of these lines are joined by $0$ or by $3$ edges. Its \emph{quotient} is the graph whose vertices
+are the lines of the spread, two of them being adjacent when they are joined by $3$ edges.
+\end{definition}
+
+This is not a spread in the sense of Haemers and Tonchev~\cite{HT} (a partition into cliques attaining Delsarte's
+bound); for the parameters considered here no such spread can exist, because the bound is not an integer.
+
+\begin{theorem}\label{thm:main}
+There are at least eight pairwise non-isomorphic strongly regular graphs with parameters $(243,22,1,2)$, namely
+the graphs $\G_1,\dots,\G_8$ of Section~\ref{sec:eight} and Table~\ref{tab:sym}; $\G_1$ is BvLS.
+\begin{enumerate}
+\item $\G_1,\G_2,\G_3,\G_4$ have a regular spread: $\G_1$ has exactly $11$, the others exactly one. Each of them is
+a cyclic $3$-fold cover of the Brouwer--Haemers graph, with the explicit voltages of
+Sections~\ref{ss:bvls}--\ref{ss:g3}.
+\item $\G_5,\G_6,\G_7,\G_8$ have no regular spread. $\G_5$ is a Cayley graph of a non-abelian group of order $243$.
+\item The pairs (number of induced $3\times3$ grids, number of prisms) of the eight graphs are pairwise distinct
+(Table~\ref{tab:inv}).
+\end{enumerate}
+\end{theorem}
+
+The orders of the automorphism groups are $3\,849\,120$, $4320$, $864$, $3888$, $2916$, $108$, $162$, $108$; these
+were computed with \emph{nauty}~\cite{nauty} and \emph{bliss}~\cite{bliss} and are not needed for the theorem.
+
+\begin{theorem}\label{thm:spread}
+Let $\G$ be an $\srg(v,k,1,2)$ with a regular spread. Then $v\in\{9,243\}$, and the quotient is a triangle for
+$v=9$ and an $\srg(81,20,1,6)$ for $v=243$. So for $v=243$ the quotient is the Brouwer--Haemers graph, and $\G$ minus
+the edges of the spread is a distance-regular graph with intersection array $\{20,18,4,1;1,2,18,20\}$. A regular
+spread is determined by any one of its lines.
+\end{theorem}
+
+In particular a graph with parameters $(99,14,1,2)$, $(6273,112,1,2)$ or $(494019,994,1,2)$ has no regular spread.
+Until October 2026 every known graph of the family had one; $\G_5,\dots,\G_8$ show that this is not forced by the
+parameters.
+
+\begin{corollary}\label{cor:drg}
+There are at least four pairwise non-isomorphic distance-regular graphs with intersection array
+$\{20,18,4,1;\allowbreak 1,2,18,20\}$.
+\end{corollary}
+One of them is the coset graph of the shortened ternary Golay code \cite[Ch.~11]{BCN}. We have not found the other
+three in the literature, but we have not made a systematic search.
+
+\begin{theorem}\label{thm:hex}
+The numbers of induced hexagons and heptagons of $\G_1,\dots,\G_8$ are those of Tables~\ref{tab:inv}
+and~\ref{tab:cyc}. Only $\G_1$ attains Reimbayev's lower bound $4\,980\,690$ for hexagons and his upper bound
+$60\,623\,640$ for heptagons. Hence his conjectures that every strongly regular graph with $\lambda=1$, $\mu=2$
+attains these bounds \textup{(\cite[p.~12]{Rei}, \cite{Rei3})} are false.
+\end{theorem}
+
+Section~\ref{sec:hex} contains further tests of published statements on the eight graphs: the forbidden subgraph
+of Lou and Murin~\cite{LM} (Proposition~\ref{prop:minus}), the $t$-vertex condition
+(Proposition~\ref{prop:six}) and the VC-dimension (Proposition~\ref{prop:vc}).
+
+\begin{theorem}\label{thm:affine}
+Each of $\G_1,\dots,\G_8$ admits a bijection of its vertex set onto $\F_3^5$ that maps every line of the graph onto
+an affine line. For $\G_5,\dots,\G_8$ this bijection is unique up to affine transformations. None of
+$\G_2,\dots,\G_8$ is a Cayley graph of an abelian group.
+\end{theorem}
+
+For BvLS the embedding is classical: it is the linear representation of an $11$-cap of $\PG(4,3)$
+\cite[\S8.7.1]{BvM}. The other seven embeddings give partial quadrangles in the sense of Cameron~\cite{Cam} that
+are fully embedded in $\AG(5,3)$, use every point, and are not linear representations.
+
+Theorems~\ref{thm:main}, \ref{thm:hex} and~\ref{thm:affine} are statements about eight explicit finite graphs, and
+their proofs combine short arguments with finite checks. Each of these checks is carried out by the program
+\code{verify\_eight.py} of the supplement, which uses only the Python standard library and runs in a few seconds
+(Section~\ref{sec:data}); in the text such a check is indicated by the words ``checked by the supplement''. The
+cycle counts of Theorem~\ref{thm:hex} come from two small C programs of the supplement.
+Theorem~\ref{thm:spread} and the general statements of
+Sections~\ref{sec:prelim}, \ref{sec:spreads}, \ref{sec:affine}, \ref{sec:arith} and~\ref{sec:switch} are proved by
+hand.
+Section~\ref{sec:record} reports further computations that were made when the graphs were found. They were not
+repeated for this paper, and none of the theorems depends on them.
+
+We do not know whether the list of eight is complete, and we have no asymmetric example;
+Section~\ref{sec:open} collects the open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Parameters}
+Let $\G$ be an $\srg(v,k,1,2)$ with adjacency matrix $A$. Then $A^2=(k-2)I-A+2J$. Every vertex lies on $n:=k/2$
+lines, counting the edges between the neighbours and the non-neighbours of a vertex gives $v=1+k^2/2=2n^2+1$, and
+the eigenvalues other than $k$ are the roots $r>s$ of $\theta^2+\theta-(k-2)=0$. We write
+\[
+\Delta:=r-s=\sqrt{4k-7},\qquad r=\tfrac12(\Delta-1),\qquad s=-\tfrac12(\Delta+1).
+\]
+If $f,g$ are the multiplicities of $r,s$, then $f+g=v-1$ and $fr+gs=-k$ give $(f-g)\Delta=2n(n-2)$. If $f=g$ then
+$n=2$ and $\Delta=3$. Otherwise $\Delta$ is an odd integer dividing $2n(n-2)$; as $8n=\Delta^2+7\equiv 7
+\pmod\Delta$ we get $64\,n(n-2)\equiv -63$, so $\Delta\mid 63$. This gives the list of~\cite{BvLS}:
+
+\begin{center}
+\begin{tabular}{rrrrrrl}
+\toprule
+$\Delta$ & $n$ & $k$ & $v$ & $r,\ s$ & $f,\ g$ & \\
+\midrule
+$3$ & $2$ & $4$ & $9=3^2$ & $1,\,-2$ & $4,\,4$ & $3\times3$ grid\\
+$7$ & $7$ & $14$ & $99=3^2\cdot 11$ & $3,\,-4$ & $54,\,44$ & open\\
+$9$ & $11$ & $22$ & $243=3^5$ & $4,\,-5$ & $132,\,110$ & this paper\\
+$21$ & $56$ & $112$ & $6273=3^2\cdot17\cdot41$ & $10,\,-11$ & $3280,\,2992$ & open\\
+$63$ & $497$ & $994$ & $494019=3^5\cdot19\cdot107$ & $31,\,-32$ & $250914,\,243104$ & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+($\Delta=1$ would give the triangle.) The lines make $\G$ the collinearity graph of a partial quadrangle with
+lines of size $3$ and $n$ lines on each point~\cite{Cam}.
+
+\subsection{Lines, parallel lines, prisms and grids}
+Let $L=\{p,u,w\}$ be a line. Since $\lambda=1$, a vertex outside $L$ is adjacent to at most one vertex of $L$.
+Let $N(L)$ be the set of the $3(k-2)$ vertices adjacent to exactly one vertex of $L$; for $y\in L$ write
+$N_y=N(y)\setminus L$, so that $N(L)=N_p\cup N_u\cup N_w$. For $x\in N_p$ the vertices $x$ and $u$ are not adjacent
+and have the common neighbour $p$, so they have exactly one other common neighbour, which lies in $N_u$. Hence
+every vertex of $N_p$ has exactly one neighbour in $N_u$ and one in $N_w$, and likewise for the other pairs: there
+are $3(k-2)$ \emph{transverse} edges, $k-2$ between any two of the sets $N_p,N_u,N_w$.
+
+Two disjoint lines are joined by at most $3$ edges, and these edges form a matching. We call two disjoint lines
+\emph{parallel} if they are joined by $3$ edges; they then induce a prism $K_3\times K_2$. A \emph{prism} of $\G$ is
+an unordered pair of parallel lines.
+
+\begin{lemma}\label{lem:par}
+Let $L=\{p,u,w\}$ be a line of an $\srg(v,k,1,2)$ and let $f(L)$ be the number of lines parallel to $L$.
+\begin{enumerate}
+\item Every vertex of $N_p$ lies on at most one line parallel to $L$. Hence $f(L)\le k-2$.
+\item The number of lines disjoint from $L$ and joined to $L$ by exactly two edges is $3(k-2-f(L))$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A line $M$ parallel to $L$ has one vertex in each of $N_p,N_u,N_w$. If $x\in M\cap N_p$, the two other vertices of
+$M$ are the neighbour of $x$ in $N_u$ and the neighbour of $x$ in $N_w$; this proves (i). Two adjacent vertices
+of $N_p$ have $p$ as their common neighbour, so a line disjoint from $L$ has at most one vertex in each of
+$N_p,N_u,N_w$. Hence a line disjoint from $L$ and joined to it by at least two edges contains a transverse edge;
+conversely the line on a transverse edge is disjoint from $L$. A line parallel to $L$ contains three transverse
+edges, and a line joined to $L$ by exactly two edges contains exactly one. So $3f(L)$ plus the number in (ii) is
+$3(k-2)$.
+\end{proof}
+
+We call a line \emph{flat} if $f(L)=k-2$. Let $P$ be the number of prisms and $n_2$ the number of unordered pairs of
+disjoint lines joined by exactly two edges. There are $vk/6$ lines, so Lemma~\ref{lem:par} gives
+\begin{equation}\label{eq:n2}
+n_2=3\,(P_{\max}-P),\qquad P_{\max}=\tfrac1{12}\,vk(k-2),
+\end{equation}
+with $P=P_{\max}$ if and only if every line is flat. For $v=243$: $891$ lines, $P_{\max}=8910$.
+
+A \emph{grid} is an induced subgraph isomorphic to $K_3\times K_3$. Two lines through a vertex $x$ lie in at most one
+grid, because the four remaining vertices of the grid are the second common neighbours of the pairs $\{a,b\}$ with
+$a$ on one line, $b$ on the other, $a,b\ne x$. So the number $g(x)$ of grids on $x$ is at most $\binom n2$.
+
+\begin{lemma}\label{lem:flat}
+For an $\srg(v,k,1,2)$ the following are equivalent: \textup{(a)} every line is flat; \textup{(b)} $n_2=0$, that
+is, two disjoint lines joined by at least two edges are joined by three; \textup{(c)} every two intersecting lines
+lie in a grid, that is, $g(x)=\binom n2$ for every vertex $x$.
+\end{lemma}
+\begin{proof}
+(a)$\Leftrightarrow$(b) is \eqref{eq:n2}. Assume (a), and let $L=\{p,u,w\}$ and $L'=\{p,a,a'\}$ be two lines.
+The lines through $a$ and $a'$ parallel to $L$ are $M=\{a,y,z\}$ and $M'=\{a',y',z'\}$ with $y,y'\in N_u$ and
+$z,z'\in N_w$. The line through $u$ parallel to $L'$ consists of $u$, its neighbour in $N_a$ and its neighbour in
+$N_{a'}$ (the sets $N_a,N_{a'}$ being taken with respect to $L'$); these are $y$ and $y'$, the second common
+neighbours of $u$ with $a$ and with $a'$. So $y\sim y'$, and in the same way $z\sim z'$. The nine vertices form a
+$K_3\times K_3$ with rows $L,M,M'$. It is induced: two of its vertices in different rows and different columns
+have two common neighbours among the nine, so they are not adjacent. Conversely, assume (c) and let $x\in N_p$. The grid containing $L$ and the line through $p$ and
+$x$ contains a line through $x$ parallel to $L$. So $f(L)=k-2$.
+\end{proof}
+
+Condition (b) is the condition $(*)$ considered by Makhnev~\cite{Mak}, and it is the case of equality in
+Reimbayev's bound (Section~\ref{sec:hex}).
+
+\section{Regular spreads and covers}\label{sec:spreads}
+
+\subsection{The quotient}
+
+\begin{proposition}\label{prop:quot}
+Let $\G$ be an $\srg(v,k,1,2)$ with a regular spread $\mathcal S$, and let $B$ be the adjacency matrix of the
+quotient $\Sigma$. Then $\Sigma$ is regular of degree $k-2$ and
+\begin{equation}\label{eq:B}
+B^2=(k-8)I-5B+6J .
+\end{equation}
+So for $v>9$ the quotient is an $\srg(v/3,k-2,1,6)$, with eigenvalues $k-2$, $r-2$, $s-2$; for $v=9$ it is a
+triangle.
+\end{proposition}
+\begin{proof}
+Two lines of $\mathcal S$ joined by an edge are joined by a perfect matching. Hence a vertex $x$ has two
+neighbours in its own spread line $L(x)$, one neighbour in each spread line adjacent to $L(x)$ in $\Sigma$, and no
+other neighbour. So $\Sigma$ is $(k-2)$-regular, and if $M$ denotes the $v\times v/3$ incidence matrix of vertices
+against spread lines, then $AM=M(B+2I)$. From $A^2=(k-2)I-A+2J$ and $JM=3MJ$ we get
+\[
+M(B+2I)^2=A^2M=M\bigl((k-2)I-(B+2I)+6J\bigr).
+\]
+The columns of $M$ are linearly independent, so $(B+2I)^2=(k-4)I-B+6J$, which is \eqref{eq:B}. Comparing with
+$B^2=(k'-\mu')I+(\lambda'-\mu')B+\mu'J$ gives $k'=k-2$, $\lambda'=1$, $\mu'=6$. For $v>9$ the quotient is not
+complete, since $v/3-1>k-2$ for $n>2$. The eigenvalues are those of $A$ shifted by~$-2$.
+\end{proof}
+
+\begin{proposition}\label{prop:arith}
+If an $\srg(v,k,1,2)$ has a regular spread then $\Delta\in\{3,9\}$, that is, $v\in\{9,243\}$.
+\end{proposition}
+\begin{proof}
+Let $v>9$. By Proposition~\ref{prop:quot} the quotient is an $\srg(v/3,k-2,1,6)$ with eigenvalues $r'=r-2$ and
+$s'=s-2$, of multiplicities $f',g'$, say. Here $r'-s'=\Delta$, $r'+s'=-5$, $f'+g'=v/3-1$ and
+$f'r'+g's'=-(k-2)$, so
+\[
+(f'-g')\,\Delta=5\Bigl(\frac v3-1\Bigr)-2(k-2)=\frac{(k-2)(5k-2)}{6}=\frac{(\Delta^2-1)(5\Delta^2+27)}{96},
+\]
+using $v/3-1=(k-2)(k+2)/6$ and $k=(\Delta^2+7)/4$. Hence $96\,\Delta$ divides $(\Delta^2-1)(5\Delta^2+27)$.
+Write $\Delta=3^am$ with $3\nmid m$. Then $m$ divides $(\Delta^2-1)(5\Delta^2+27)\equiv-27\pmod m$, so $m=1$.
+The $3$-adic valuation of $(\Delta^2-1)(5\Delta^2+27)$ is $2$ for $a=1$, and $3$ for $a\ge2$, and it must be at
+least $a+1$; so $a\le2$.
+\end{proof}
+
+For the three open parameter sets the quotient would need $f'-g'=136/7$, $3410/7$ and $91264/7$ respectively.
+The proof uses only $\lambda=1$, $\mu=2$ and the existence of the spread: it shows that $\Delta$ is $3$ or $9$
+without appeal to the list $\Delta\mid 63$.
+
+\begin{proposition}\label{prop:one}
+Let $\mathcal S$ be a regular spread of an $\srg(v,k,1,2)$.
+\begin{enumerate}
+\item Every line of $\mathcal S$ is flat, and $\mathcal S$ contains all lines parallel to any of its lines.
+\item $\mathcal S$ is the only regular spread containing a given line $L\in\mathcal S$. Consequently the number of
+regular spreads is at most the number of flat lines through any given vertex, and at most $n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $L=\{p,u,w\}\in\mathcal S$ and $x\in N_p$. The spread line through $x$ is joined to $L$ by an edge, hence by
+three: it is the line through $x$ parallel to $L$, which is unique by Lemma~\ref{lem:par}. So all $k-2$ vertices of
+$N_p$ lie on lines parallel to $L$, these lines belong to $\mathcal S$, and $L$ is flat. This proves (i), and it
+shows that $L$ determines the spread lines adjacent to $L$ in the quotient. The quotient is connected because $\G$
+is, so $L$ determines $\mathcal S$.
+\end{proof}
+
+\subsection{Cyclic covers}
+Let $\Sigma$ be a graph and let $b$ assign to every ordered pair $(x,y)$ of adjacent vertices of $\Sigma$ an element
+$b(x,y)\in\F_3$, with $b(y,x)=-b(x,y)$; we call $b$ a \emph{voltage assignment}. Let $\G_b$ be the graph with
+vertex set $V(\Sigma)\times\F_3$ in which $(x,s)$ is adjacent to $(x,t)$ for $t\ne s$ and to $(y,s+b(x,y))$ for
+$y\sim x$. The sets $\{x\}\times\F_3$ are the \emph{fibres}, and $(x,s)\mapsto(x,s+1)$ is an automorphism of
+order~$3$.
+
+\begin{proposition}\label{prop:cover}
+Let $\Sigma$ be an $\srg(81,20,1,6)$ and $b$ a voltage assignment. Then $\G_b$ is an $\srg(243,22,1,2)$ if and only
+if
+\begin{itemize}
+\item[\textup{(T)}] $b(x,y)+b(y,z)+b(z,x)=0$ for every triangle $\{x,y,z\}$ of $\Sigma$, and
+\item[\textup{(L)}] for every two distinct non-adjacent vertices $x,y$ of $\Sigma$, the six values
+$b(x,z)+b(z,y)$, $z\in N(x)\cap N(y)$, are $0,0,1,1,2,2$ in some order.
+\end{itemize}
+In this case the fibres form a regular spread of $\G_b$ with quotient $\Sigma$.
+\end{proposition}
+\begin{proof}
+$\G_b$ is $22$-regular. Two vertices $(x,s),(x,t)$ of a fibre have the third vertex of the fibre as their only
+common neighbour, because a vertex of another fibre has at most one neighbour in each fibre. Let $x\sim y$ and let
+$z$ be the common neighbour of $x,y$ in $\Sigma$. A common neighbour of $(x,s)$ and $(y,t)$ lies in the fibre of
+$x$, of $y$ or of $z$. If $t=s+b(x,y)$ there is none in the fibres of $x$ and $y$, and $(z,s+b(x,z))$ is one if and
+only if $b(x,z)+b(z,y)=b(x,y)$; so these pairs have one common neighbour if and only if (T) holds. If
+$t\ne s+b(x,y)$, there is exactly one common neighbour in the fibre of $x$ and one in the fibre of $y$, and, given
+(T), none in the fibre of $z$. Finally let $x,y$ be distinct and non-adjacent. The common neighbours of $(x,s)$ and
+$(y,t)$ are the vertices $(z,s+b(x,z))$ with $z\in N(x)\cap N(y)$ and $b(x,z)+b(z,y)=t-s$. There are two of them
+for every value of $t-s$ if and only if (L) holds. The last assertion is clear.
+\end{proof}
+
+\begin{proposition}\label{prop:cyclic}
+For an $\srg(243,22,1,2)$ $\G$ the following are equivalent.
+\begin{enumerate}
+\item $\G$ has an automorphism $t$ of order $3$ such that $t(x)$ is adjacent to $x$ for every vertex $x$.
+\item $\G$ is isomorphic to $\G_b$ for a voltage assignment $b$ on the Brouwer--Haemers graph satisfying
+\textup{(T)} and \textup{(L)}.
+\end{enumerate}
+In this case the orbits of $t$ form a regular spread.
+\end{proposition}
+\begin{proof}
+(ii)$\Rightarrow$(i) is Proposition~\ref{prop:cover}. Assume (i). The orbits of $t$ are lines. If a vertex $x$ of
+an orbit $L$ is adjacent to a vertex $y$ of another orbit $L'$, then $t(x)\sim t(y)$ and $t^2(x)\sim t^2(y)$, so
+$L,L'$ are joined by three edges. So the orbits form a regular spread, and its quotient $\Sigma$ is an
+$\srg(81,20,1,6)$ by Proposition~\ref{prop:quot}, hence the Brouwer--Haemers graph by the uniqueness theorem
+of~\cite{BH}. Choose a vertex $x_L$ in each orbit $L$ and give $t^s(x_L)$ the name $(L,s)$. If $(L,s)\sim(L',s')$
+then $(L,s+1)\sim(L',s'+1)$, so the edges between $L$ and $L'$ are $(L,s)\sim(L',s+b(L,L'))$ for a constant
+$b(L,L')$. Thus $\G=\G_b$, and (T), (L) hold by Proposition~\ref{prop:cover}.
+\end{proof}
+
+We call the spread of Proposition~\ref{prop:cyclic} a \emph{cyclic} regular spread. A regular spread of an
+$\srg(243,22,1,2)$ always exhibits the graph as a $3$-fold cover of the Brouwer--Haemers graph, with matchings
+between adjacent fibres, but in general the matchings need not be compatible with a cyclic orientation of the
+fibres. All regular spreads that we know are cyclic (see also Section~\ref{sec:record}).
+
+\subsection{The distance-regular graph}
+
+\begin{proposition}\label{prop:drg}
+Let $\G$ be an $\srg(243,22,1,2)$ with a regular spread $\mathcal S$, and let $\G^0$ be obtained from $\G$ by
+deleting the $243$ edges inside the lines of $\mathcal S$. Then $\G^0$ is distance-regular with intersection array
+$\{20,18,4,1;1,2,18,20\}$; it is antipodal, and its antipodal classes are the lines of $\mathcal S$. Two such graphs
+$\G^0$ are isomorphic if and only if the corresponding strongly regular graphs are isomorphic by an isomorphism
+mapping one spread onto the other. Conversely, every distance-regular graph with this intersection array arises in
+this way.
+\end{proposition}
+\begin{proof}
+Let $\Sigma$ be the quotient, an $\srg(81,20,1,6)$. Fix a vertex $u$ with spread line $X$, and let $Y\ne X$ be a
+spread line.
+
+If $Y\not\sim X$ in $\Sigma$, a vertex $y\in Y$ is not adjacent to $u$, and its two common neighbours with $u$ in
+$\G$ lie in spread lines different from $X$ and $Y$. So $y$ is at distance $2$ from $u$ in $\G^0$, with $c_2=2$.
+There are $3\cdot60=180$ such vertices.
+
+If $Y\sim X$, let $y$ be the neighbour of $u$ in $Y$ and $y'$ another vertex of $Y$, adjacent to $u'\in X$,
+$u'\ne u$. The two common neighbours of $u$ and $y'$ in $\G$ are $y$ and $u'$, and both paths use an edge of the
+spread. So $y'$ is at distance at least $3$ from $u$ in $\G^0$. The common neighbour of $u$ and $y$ in $\G$ lies
+in a third spread line, so $a_1=1$ and $b_1=18$ in $\G^0$.
+
+Now count the neighbours in $\G^0$ of a vertex $y$ at distance $2$, with spread line $Y$: they lie in the $20$
+spread lines adjacent to $Y$. Six of these are adjacent to $X$; in them, two of the neighbours of $y$ are adjacent
+to $u$ (this is $c_2=2$) and the four others are not, so they are at distance $3$. The fourteen others are not
+adjacent to $X$ and give neighbours at distance $2$. So $b_2=4$.
+
+Let $y'$ be as above, in a spread line $Y\sim X$ and not adjacent to $u$. Its neighbours in $\G^0$ lie in the
+spread lines adjacent to $Y$: the line $X$, where the neighbour is $u'\neq u$; the unique common neighbour $Z$ of
+$X$ and $Y$ in $\Sigma$, where the neighbour of $y'$ is not adjacent to $u$ (the vertex of $Z$ adjacent to $u$ is
+the third vertex of the line through $u$ and $y$, and it is adjacent to $y$, not to $y'$); and $18$ spread lines
+not adjacent to $X$, where the neighbour is at distance $2$ from $u$. So $y'$ is at distance $3$, $c_3=18$,
+$a_3=1$ and $b_3=1$. Finally the $20$ neighbours in $\G^0$ of $u'\in X\setminus\{u\}$ are not adjacent to $u$ and
+lie in spread lines adjacent to $X$; so $u'$ is at distance $4$ and $c_4=20$. The antipodal classes (distance $0$
+or $4$) are the lines of $\mathcal S$, and $\G$ is recovered from $\G^0$ by making them into triangles. This gives
+the statement on isomorphisms.
+
+For the converse let $\G^0$ be distance-regular with the given array and let $A_i$ be its distance-$i$ matrices.
+The array satisfies $b_i=c_{4-i}$ for $i\ne2$, so $\G^0$ is antipodal \cite[\S4.2]{BCN}, with classes of size
+$1+k_4=3$; hence $A_4^2=2I+A_4$. Also $A_1^2=20I+A_1+2A_2$ and $A_1A_4=A_3$, because $a_1=1$, $c_2=2$, $b_3=1$
+and $a_4=0$. So $A=A_1+A_4$ satisfies $A^2=22I+A_1+A_4+2A_2+2A_3=20I-A+2J$: making the antipodal classes into
+triangles gives an $\srg(243,22,1,2)$ $\G$. The classes form a regular spread of $\G$: if $u$ in a class $X$ is
+adjacent to $y$ in a class $Y$ and $u'\in X\setminus\{u\}$, then $u'$ and $y$ are at distance $3$ in $\G^0$, so
+of their two common neighbours in $\G$ one is $u$ and the other is a vertex of $Y$ adjacent to $u'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spread}]
+Propositions~\ref{prop:quot}, \ref{prop:arith}, \ref{prop:one}(ii) and~\ref{prop:drg}, and the uniqueness of the
+$\srg(81,20,1,6)$~\cite{BH}.
+\end{proof}
+
+\section{The eight graphs}\label{sec:eight}
+
+Vectors of $\F_3^m$ are written as words, $0121$ for $(0,1,2,1)$. Table~\ref{tab:sym} lists the graphs with their
+files in the supplement, Table~\ref{tab:inv} their invariants.
+
+\begin{table}[ht]
+\centering
+\caption{The eight graphs. $|\Aut|$ and the orbit sizes were computed with nauty and bliss; the numbers of flat
+lines and of regular spreads are verified by the supplement (Theorem~\ref{thm:main}).}
+\label{tab:sym}
+\small
+\begin{tabular}{@{}llrlrr@{}}
+\toprule
+ & file (\code{.edges}) & $|\Aut|$ & vertex orbits & flat lines & reg.\ spreads\\
+\midrule
+$\G_1$ (BvLS) & \code{bvls243} & $3\,849\,120$ & $243$ & $891$ & $11$\\
+$\G_2$ & \code{twin243} & $4320$ & $3,\,60,\,180$ & $111$ & $1$\\
+$\G_3$ & \code{gamma3\_aut864} & $864$ & $27,\,108,\,108$ & $81$ & $1$\\
+$\G_4$ & \code{gamma4\_aut3888} & $3888$ & $81,\,162$ & $81$ & $1$\\
+$\G_5$ & \code{new243\_tricayley\_Z3x4\_grids25} & $2916$ & $243$ & $0$ & $0$\\
+$\G_6$ & \code{new243\_trade\_aut108} & $108$ & $27,\,54,\,54,\,108$ & $0$ & $0$\\
+$\G_7$ & \code{new243\_trade\_aut162} & $162$ & $81,\,81,\,81$ & $0$ & $0$\\
+$\G_8$ & \code{new243\_trade\_aut108\_b} & $108$ & $27,\,54,\,54,\,108$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Invariants, all computed by \code{verify\_eight.py}: grids on a vertex (with the number of vertices as
+exponent), induced $3\times3$ grids, prisms $P$, pairs $n_2$ of disjoint lines joined by exactly two edges, induced
+hexagons $H$, the rank of $A-I$ over $\F_3$, and the dimension of the space $K$ of Section~\ref{sec:affine}. Here
+$H_0=4\,980\,690$, and $H-H_0=n_2=3(8910-P)$ (see Section~\ref{ss:rei}).}
+\label{tab:inv}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & $g(x)$ & grids & $P$ & $n_2$ & $H$ & $\rk_3(A-I)$ & $\dim K$\\
+\midrule
+$\G_1$ & $55^{243}$ & $1485$ & $8910$ & $0$ & $4\,980\,690$ & $67$ & $12$\\
+$\G_2$ & $55^{3},19^{60},13^{180}$ & $405$ & $2430$ & $19\,440$ & $5\,000\,130$ & $86$ & $8$\\
+$\G_3$ & $23^{243}$ & $621$ & $4158$ & $14\,256$ & $4\,994\,946$ & $90$ & $7$\\
+$\G_4$ & $31^{243}$ & $837$ & $5670$ & $9720$ & $4\,990\,410$ & $81$ & $8$\\
+$\G_5$ & $25^{243}$ & $675$ & $4536$ & $13\,122$ & $4\,993\,812$ & $84$ & $6$\\
+$\G_6$ & $17^{243}$ & $459$ & $3240$ & $17\,010$ & $4\,997\,700$ & $94$ & $6$\\
+$\G_7$ & $17^{243}$ & $459$ & $3186$ & $17\,172$ & $4\,997\,862$ & $95$ & $6$\\
+$\G_8$ & $19^{243}$ & $513$ & $3834$ & $15\,228$ & $4\,995\,918$ & $90$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Brouwer--Haemers graph and BvLS}\label{ss:bvls}
+On $\F_3^4$ let
+\[
+Q(x)=x_1x_2-x_1x_3-x_1x_4+x_2x_3-x_2x_4+x_3x_4,\qquad B(x,y)=Q(x+y)-Q(x)-Q(y).
+\]
+The form $Q$ is elliptic: the set $D$ of its non-zero isotropic vectors has $20$ elements, $D=D^+\cup(-D^+)$ with
+\[
+D^+=\{0001,\ 0010,\ 0100,\ 0121,\ 1000,\ 1022,\ 1102,\ 1111,\ 1210,\ 1221\}.
+\]
+The graph $\BH=\Cay(\F_3^4,D)$ is the Brouwer--Haemers graph, the unique $\srg(81,20,1,6)$~\cite{BH}. Its lines are
+the affine lines $\{x,x+d,x-d\}$, $d\in D$. A voltage assignment on $\BH$ is a function $b(x,d)$ of $x\in\F_3^4$
+and $d\in D$ (the voltage of the pair $(x,x+d)$) with $b(x+d,-d)=-b(x,d)$. In the files of the supplement the
+vertex $(x,s)$ of $\G_b$ has the number $81x_1+27x_2+9x_3+3x_4+s$, except for $\G_3$.
+
+Let $c\colon D\to\F_3$ be the odd function ($c(-d)=-c(d)$) with the following values on $D^+$:
+\begin{center}
+\begin{tabular}{l|cccccccccc}
+$d$ & $0001$ & $0010$ & $0100$ & $0121$ & $1000$ & $1022$ & $1102$ & $1111$ & $1210$ & $1221$\\
+\hline
+$c(d)$ & $0$ & $0$ & $0$ & $2$ & $0$ & $2$ & $1$ & $0$ & $2$ & $1$
+\end{tabular}
+\end{center}
+
+\smallskip\noindent\textbf{The graph $\G_1$} is $\G_b$ for $b(x,d)=c(d)$. In other words $\G_1=\Cay(\F_3^5,\pm S)$
+with
+\[
+S=\{00001\}\cup\{(d,c(d)):d\in D^+\}.
+\]
+The supplement checks that $\G_1$ is an $\srg(243,22,1,2)$. It follows that any four vectors of $S$ are linearly
+independent: a relation among three of them would give a triangle $\{0,a,b\}$ with $a,b\in\pm S$, $b\ne-a$,
+against $\lambda=1$, and a relation among four would give a vertex with four common neighbours with $0$. So $S$ is
+the set of columns of a parity-check matrix of a ternary $[11,6]$ code of minimum distance at least $5$. Such a code
+is perfect, hence equivalent to the ternary Golay code~\cite{Pl}, and $\G_1$ is its coset graph: $\G_1$ is BvLS.
+Every $\hat s\in S$ gives a cyclic regular spread, the cosets of $\langle\hat s\rangle$, so $\G_1$ has at least
+$11$ regular spreads, and at most $11$ by Proposition~\ref{prop:one}. All lines of $\G_1$ are flat, and $g\equiv55$.
+
+\subsection{The second graph $\G_2$}\label{ss:twin}
+\emph{Construction by switching.} Let $\G$ be an $\srg(243,22,1,2)$ and $T$ a line. Let $C=N(T)$ ($60$ vertices) and
+let $F$ be the set of the $180$ \emph{far} vertices. A far vertex has two neighbours in each of the three parts of
+$C$, hence $6$ neighbours in $C$ and $16$ in $F$. For $u\in C$ and $w\in F$, counting common neighbours gives
+\begin{equation}\label{eq:rows}
+|N_F(w)\cap N(u)|=(2-A_{uw})-|N_C(u)\cap N_C(w)| ,
+\end{equation}
+where $N_F,N_C$ denote neighbourhoods inside $F$ and $C$. For fixed $w$ these are $60$ linear conditions on the
+set $N_F(w)$, in terms of the adjacencies between $C$ and $F$ only.
+
+\begin{computation}[reported; not repeated for this paper]\label{comp:two}
+In BvLS, for every far vertex $w$ of a line $T$, the system \eqref{eq:rows} together with $|N_F(w)|=16$,
+$w\notin N_F(w)$, has exactly two solutions: the true set $N_F(w)$, and a second set that differs from it in $8$ of
+its $16$ elements. (Exhaustive enumeration with the OR-Tools CP-SAT solver, October 2026.)
+\end{computation}
+
+Joining every far vertex to its second solution gives a symmetric relation on $F$; replacing the subgraph of BvLS
+induced on $F$ by this relation removes $720$ edges and adds $720$. The result is $\G_2$. BvLS is arc-transitive,
+so the choice of $T$ does not matter.
+
+\emph{Explicit form.} We found afterwards that $\G_2$ is the following cyclic cover of $\BH$; this description is
+self-contained and is the one verified by the supplement. Let $x\in\F_3^4$ be non-isotropic. The hyperplane
+$x^\perp=\{y:B(x,y)=0\}$ contains exactly eight vectors of $D$, and these eight vectors fall, in a unique way, into
+two sets $R$ and $-R$ of four vectors with sum zero. For $d\in D\cap x^\perp$ let $R_x(d)$ be the one that contains
+$d$, and put
+\[
+\varepsilon_x(d)=-\sum_{e\in R_x(d)}c(e)\in\F_3 .
+\]
+\textbf{The graph $\G_2$} is $\G_b$ for
+\[
+b(x,d)=\begin{cases} c(d)+\varepsilon_x(d) & \text{if } Q(x)\ne0 \text{ and } B(x,d)=0,\\ c(d) & \text{otherwise.}\end{cases}
+\]
+The values $\varepsilon_x(d)$ are never zero (checked by the supplement). The voltages of $\G_1$ and $\G_2$ differ exactly on the $240$ edges of
+$\BH$ that join two vertices $x,x+d$ with $Q(x)=Q(x+d)\ne0$; these are edges inside the set of the $60$
+non-neighbours of $0$, so that $\G_1$ and $\G_2$ differ only inside the set $F$ of the $180$ vertices far from the
+fibre $T$ of $0$, and every far vertex exchanges $8$ of its $16$ far neighbours. Given
+Computation~\ref{comp:two}, this identifies the graph defined by the formula with the graph obtained by switching.
+The three vertices of $T$ are the vertices with $g=55$ (Table~\ref{tab:inv}); the $30$ flat lines of $\G_2$ outside
+its regular spread are the other lines through these three vertices.
+
+\subsection{The graph $\G_4$}\label{ss:g4}
+Let $z=0011$, a non-isotropic vector. \textbf{The graph $\G_4$} is $\G_b$ for
+\[
+b(x,d)=\begin{cases} c(d)-\varepsilon_z(d) & \text{if } B(x,z)\ne1 \text{ and } B(z,d)=0,\\ c(d) & \text{otherwise.}\end{cases}
+\]
+The voltages depend on $x$ only through $B(x,z)$, so $\G_4$ is invariant under the translations
+$(x,s)\mapsto(x+a,s)$ with $a\in z^\perp$ and under $(x,s)\mapsto(x,s+1)$: a group $\Z_3^4$ acting semiregularly
+with three orbits. Graphs with such a group are called tri-Cayley graphs in~\cite{KMMS}.
+
+\subsection{The graph $\G_3$}\label{ss:g3}
+For $\G_3$ we have no formula, only a table. Let $W=\langle 0110,1010\rangle\subset\F_3^4$; its cosets are the
+fibres of $\kappa(x)=(x_1+x_2-x_3,\ x_4)$. \textbf{The graph $\G_3$} is $\G_b$ for
+\[
+b(x,d)=\tau_{\kappa(x)}(d),\qquad b(x,-d)=-\tau_{\kappa(x-d)}(d)\qquad(d\in D^+),
+\]
+with $\tau$ given by Table~\ref{tab:g3}. The voltages depend on $x$ only through its coset modulo $W$, so $\G_3$
+is invariant under the maps $(x,s)\mapsto(x+a,s)$, $a\in W$, and $(x,s)\mapsto(x,s+1)$: an elementary abelian
+group of order $27$ acting semiregularly. The table was obtained from the edge list produced by the search described below, by choosing such
+a group among the automorphisms and a gauge adapted to it; the supplement checks that it reproduces the edge list
+(the numbering of the vertices in the file is given in \code{gamma3\_cover\_labels.txt}).
+
+\begin{table}[ht]
+\centering
+\caption{The voltages $\tau_\kappa(d)$ of $\G_3$; for comparison, the first row repeats $c$.}
+\label{tab:g3}
+\begin{tabular}{c|cccccccccc}
+$\kappa\ \backslash\ d$ & $0001$ & $0010$ & $0100$ & $0121$ & $1000$ & $1022$ & $1102$ & $1111$ & $1210$ & $1221$\\
+\hline
+$c$ & 0&0&0&2&0&2&1&0&2&1\\
+\hline
+$(0,0)$ & 0&0&0&0&0&1&2&0&1&0\\
+$(0,1)$ & 0&2&0&0&1&1&2&0&2&0\\
+$(0,2)$ & 0&2&0&0&1&0&0&2&2&0\\
+$(1,0)$ & 2&2&1&2&1&2&2&0&0&1\\
+$(1,1)$ & 0&2&0&0&1&1&2&0&2&0\\
+$(1,2)$ & 1&2&0&0&1&1&2&0&2&0\\
+$(2,0)$ & 0&1&2&0&2&1&2&0&2&0\\
+$(2,1)$ & 0&2&0&0&1&1&1&1&2&2\\
+$(2,2)$ & 0&2&0&1&1&1&2&0&2&0\\
+\end{tabular}
+\end{table}
+
+The graphs $\G_3$ and $\G_4$ were first found by a computer search over the voltage assignments whose difference
+from that of BvLS is invariant under a subgroup of $\Aut(\BH)$: the stabiliser of a line and a point for $\G_3$,
+and of a pair of non-adjacent vertices for $\G_4$ (in the formula of Section~\ref{ss:g4}, the pair $\{0,z\}$).
+
+\subsection{The tri-Cayley graph $\G_5$}\label{ss:g5}
+The vertices of $\G_5,\dots,\G_8$ are the pairs $(i,g)$ with $i\in\{0,1,2\}$ and $g\in\F_3^4$; in the files,
+$(i,g)$ has the number $81i+27g_1+9g_2+3g_3+g_4$. The sets $\{i\}\times\F_3^4$ are the \emph{blocks}.
+
+\textbf{The graph $\G_5$}: $(i,g)\sim(j,h)$ if and only if $h-g\in D_{ij}$, where $D_{ji}=-D_{ij}$ and
+\begin{align*}
+D_{00}&=\pm\{0001,0010,0100,1000,1111\}, & D_{01}&=\{0000,0112,1022,1201,2121,2210\},\\
+D_{11}&=\pm\{0001,0012,0102,1002,1112\}, & D_{02}&=\{0000,0112,1021,1202,2120,2211\},\\
+D_{22}&=\pm\{0010,0012,0120,1020,1121\}, & D_{12}&=\{0112,0221,1010,1101,2022,2200\}.
+\end{align*}
+The translations $(i,g)\mapsto(i,g+a)$ are automorphisms. Each block induces the graph $\Cay(\F_3^4,\pm\{$five
+vectors, any four independent$\})$, which is the quotient $H(5,3)/\langle11111\rangle$ of the Hamming graph. The
+graph was found by a SAT search for $\srg(243,22,1,2)$ with a semiregular group $\Z_3^4$ having $10$ neighbours
+inside each orbit (Section~\ref{sec:record}).
+
+\begin{proposition}\label{prop:g5}
+Let $\sigma(i,g)=(i+1,\ Mg+t_i)$ with $M(g_1,g_2,g_3,g_4)=(g_1,g_2,g_4,-g_1-g_2-g_3-g_4)$ and
+$t_0=0000$, $t_1=2200$, $t_2=1120$ (indices modulo $3$). Then $\sigma$ is an automorphism of $\G_5$, and the group
+generated by $\sigma$ and the translations is a non-abelian group of order $243$ acting regularly on the vertices.
+So $\G_5$ is a Cayley graph of a non-abelian group; it is not a Cayley graph of an abelian group
+(Corollary~\ref{cor:ab}).
+\end{proposition}
+\begin{proof}
+That $\sigma$ is an automorphism is checked by the supplement, as well as $\sigma^3\colon(i,g)\mapsto(i,g+0022)$.
+We have $M^3=I$, and $\sigma$ conjugates the translation by $a$ to the translation by $Ma$. So the group has order
+$3\cdot81$; it is transitive, hence regular, and it is non-abelian since $M\ne I$.
+\end{proof}
+
+\subsection{The graphs $\G_6,\G_7,\G_8$}\label{ss:trades}
+Let $\ell(g)=g_1+2g_2+g_3$. \textbf{The graphs $\G_6,\G_7,\G_8$} are defined as follows.
+\begin{itemize}
+\item $(0,g)\sim(j,h)$ for $j=1,2$ if and only if $h-g\in D_{0j}$, with $D_{01},D_{02}$ as in $\G_5$.
+\item $(0,g)\sim(0,h)$ if and only if $h-g\in D_{00}$, where
+\begin{align*}
+D_{00}&=\pm\{0001,0010,0100,1000,1111\}\ \text{for }\G_6\text{ (as in $\G_5$)},\\
+D_{00}&=\pm\{1111,1112,1121,1211,1222\}\ \text{for }\G_7,\\
+D_{00}&=\pm\{1000,1002,1020,1200,1222\}\ \text{for }\G_8.
+\end{align*}
+\item For $1\le i\le j\le 2$: $(i,g)\sim(j,h)$ if and only if $h-g\in D_{ij}^{(\ell(g))}$, with the nine sets of
+Table~\ref{tab:trade}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{The sets $D_{ij}^{(c)}$ of $\G_6$, $\G_7$ and $\G_8$.}
+\label{tab:trade}
+\begin{tabular}{ll}
+\toprule
+$D_{11}^{(0)}$ & $1020\ 1200\ 2000\ 2001\ 2010\ 2021\ 2111$\\
+$D_{11}^{(1)}$ & $0001\ 0002\ 1012\ 2021$\\
+$D_{11}^{(2)}$ & $1000\ 1002\ 1012\ 1020\ 1222\ 2010\ 2100$\\
+\midrule
+$D_{22}^{(0)}$ & $0001\ 0002\ 0021\ 0102\ 2001\ 2021\ 2221$\\
+$D_{22}^{(1)}$ & $1012\ 1020\ 2010\ 2021$\\
+$D_{22}^{(2)}$ & $0001\ 0002\ 0012\ 0201\ 1002\ 1012\ 1112$\\
+\midrule
+$D_{12}^{(0)}$ & $0112\ 0221\ 1000\ 1001\ 1010\ 1101\ 1220\ 2101\ 2200$\\
+$D_{12}^{(1)}$ & $0010\ 0022\ 0100\ 0112\ 0202\ 0221\ 1000\ 1101\ 1110\ 2002\ 2200\ 2222$\\
+$D_{12}^{(2)}$ & $0112\ 0221\ 1101\ 1201\ 2001\ 2002\ 2022\ 2112\ 2200$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+So the three graphs are invariant under the $27$ translations by vectors of $\ker\ell$. $\G_6$ coincides with
+$\G_5$ on all pairs of vertices that meet block~$0$, and $\G_6,\G_7,\G_8$ coincide outside the pairs inside
+block~$0$. In $\G_6,\G_7,\G_8$ a vertex $(i,g)$ of block $1$ or $2$ has $7$, $4$ or $7$ neighbours in its own block,
+according to $\ell(g)=0,1,2$.
+
+These three graphs were found by SAT solving, as \emph{trades}: $\G_6$ by keeping block $0$ of $\G_5$ with all its
+adjacencies and asking for another strongly regular completion of the adjacency inside the remaining $162$
+vertices, invariant under one translation; $\G_7$ and $\G_8$ by keeping everything in $\G_6$ except the adjacency
+inside block~$0$. These searches produced edge lists only; the description by the sets $D_{ij}^{(c)}$ was
+extracted from the edge lists afterwards, and the supplement checks that it reproduces them.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+The supplement checks that the eight edge lists are strongly regular with parameters $(243,22,1,2)$, that they
+coincide with the graphs defined in
+Sections~\ref{ss:bvls}--\ref{ss:trades}, and that they have the invariants of Table~\ref{tab:inv}. The pairs
+(grids, $P$) are pairwise distinct, which proves (iii) and the non-isomorphism.
+
+(i) $\G_1,\dots,\G_4$ are of the form $\G_b$, so they are cyclic covers of $\BH$ and have a regular spread
+(Proposition~\ref{prop:cover}). For $\G_1$ see Section~\ref{ss:bvls}. In each of $\G_2,\G_3,\G_4$ some vertex lies
+on exactly one flat line (checked by the supplement), so there is at most one regular spread by Proposition~\ref{prop:one}.
+
+(ii) $\G_5,\dots,\G_8$ have no flat line (checked by the supplement: at most $14$ lines are parallel to a given line), hence no
+regular spread by Proposition~\ref{prop:one}. The statement on $\G_5$ is Proposition~\ref{prop:g5}. \qed
+
+\begin{remark}
+The edge lists of $\G_1,\G_2,\G_3,\G_4$ in the supplement are the files of the author's earlier data release
+(cf.~\cite{Zen}); the file of $\G_2$ is the graph of the earlier manuscript.
+\end{remark}
+
+\section{Testing conjectures on the eight graphs}\label{sec:hex}
+
+For fifty years every statement about strongly regular graphs with $\lambda=1$, $\mu=2$ and more than nine
+vertices could be tested on one graph only, and that graph has a rank~$3$ group. This section tests the published
+conjectures and expectations that we are aware of on all eight graphs. The numbers are outputs of the programs of
+the supplement: \code{verify\_eight.py}, and the C programs \code{hexagons.c} and \code{induced\_cycles.c} for
+the cycle counts.
+
+\subsection{Reimbayev's conjectures on cycles}\label{ss:rei}
+In \cite{Rei,Rei2,Rei3} Reimbayev studies the numbers of small induced subgraphs of an $\srg(v,k,1,2)$. In his
+notation $p_i$ is the number of induced cycles of length $i$, $n_1$ is the number of induced prisms, and $n_3$
+is the number of induced subgraphs formed by two triangles joined by exactly two disjoint edges. So $n_1=P$ and
+$n_3=n_2$ in the notation of Section~\ref{sec:prelim}, and his relation $2p_4=3n_1+n_3$ is \eqref{eq:n2}. He
+proves:
+\begin{align*}
+p_5&=\tfrac15\,vk(k-2)(k-4), &&\\
+p_6&=P_6+n_3, & P_6&=\tfrac1{12}\,vk(k-2)(2k^2-21k+53) \quad\text{\cite[Theorem~2 and its proof]{Rei}},\\
+p_7&=P_7-10\,n_3-h_{11}, & P_7&=\tfrac1{14}\,vk(k-2)(k-4)(2k^2-30k+133) \quad\text{\cite{Rei3}},
+\end{align*}
+where $h_{11}$ is the number of induced subgraphs of a certain type on seven vertices and
+$2n_3\le h_{11}\le4n_3$. He conjectures that the bounds $p_6\ge P_6$ and $p_7\le P_7$ are the exact values:
+``the number of hexagons in strongly regular graphs with parameters $\lambda=1$ and $\mu=2$ is equal to''
+$P_6$ \cite[p.~12]{Rei}, and ``we conjecture that the bounds for $p_6$ and $p_7$ are in fact their exact values''
+\cite{Rei3}. Both conjectures are equivalent to $n_3=0$, which is condition (b) of Lemma~\ref{lem:flat}; in
+\cite{Rei2} he writes that ``all the arguments of symmetry tell that $n_3$ must be equal zero''. For $v=243$:
+$p_5=384\,912$, $P_6=4\,980\,690=H_0$ and $P_7=60\,623\,640$.
+
+\begin{table}[ht]
+\centering
+\caption{Induced cycles. $p_6$ and $p_7$ were counted by direct enumeration; $h_{11}$ is not counted but derived
+from $p_7=P_7-10n_3-h_{11}$. In all eight graphs the enumeration gives $p_5=384\,912$.}
+\label{tab:cyc}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $n_3$ & $p_6-P_6$ & $p_7$ & $P_7-p_7$ & $h_{11}$\\
+\midrule
+$\G_1$ & $0$ & $0$ & $60\,623\,640$ & $0$ & $0$\\
+$\G_2$ & $19\,440$ & $19\,440$ & $60\,351\,480$ & $272\,160$ & $77\,760$\\
+$\G_3$ & $14\,256$ & $14\,256$ & $60\,424\,056$ & $199\,584$ & $57\,024$\\
+$\G_4$ & $9720$ & $9720$ & $60\,487\,560$ & $136\,080$ & $38\,880$\\
+$\G_5$ & $13\,122$ & $13\,122$ & $60\,439\,932$ & $183\,708$ & $52\,488$\\
+$\G_6$ & $17\,010$ & $17\,010$ & $60\,386\,364$ & $237\,276$ & $67\,176$\\
+$\G_7$ & $17\,172$ & $17\,172$ & $60\,383\,232$ & $240\,408$ & $68\,688$\\
+$\G_8$ & $15\,228$ & $15\,228$ & $60\,411\,312$ & $212\,328$ & $60\,048$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hex}]
+The counts of Tables~\ref{tab:inv} and~\ref{tab:cyc} were obtained by direct enumeration. The hexagons were
+counted three times: by \code{hexagons.c} and \code{induced\_cycles.c}, which enumerate the cycles from their
+smallest vertex, and by the routine of \code{verify\_eight.py -{}-hexagons}, which enumerates them through their
+pairs of opposite vertices. The cycles of length $5$ and $7$ were counted by \code{induced\_cycles.c} only (five
+seconds per graph); this program was compared with a brute-force count on small graphs, it returns
+Reimbayev's exact value of $p_5$ on all eight graphs and his value $P_7$ on $\G_1$, and its values of $p_7$ on the
+other graphs lie within his bounds $P_7-14n_3\le p_7\le P_7-12n_3$.
+\end{proof}
+
+So, on the eight graphs:
+\begin{itemize}
+\item the proved formulas hold: $p_5$ has Reimbayev's value, and $p_6=P_6+n_3$;
+\item the conjecture $p_6=P_6$ (equivalently $n_3=0$) holds for $\G_1$ and fails for $\G_2,\dots,\G_8$;
+\item the conjecture $p_7=P_7$ holds for $\G_1$ and fails for $\G_2,\dots,\G_8$. The deficit $P_7-p_7$ is $14n_3$
+for $\G_2,\G_3,\G_4,\G_5,\G_7$, that is, $h_{11}$ attains its upper bound $4n_3$; for $\G_6$ and $\G_8$ it is
+$14n_3-864$. So the number of heptagons is not a function of $n_3$; this agrees with the two free parameters
+of~\cite{Rei3}.
+\end{itemize}
+Symmetry does not force $n_3=0$ either: $\G_4$ and $\G_5$ have groups of orders $3888$ and $2916$, $\G_5$ is
+vertex-transitive, and both have $n_3>0$. In \cite{Rei2} the numbers of
+all $62$ induced subgraphs on six vertices are given as functions of $v$, $k$ and $n_3$; we have checked only two
+of them, $n_1=\frac1{12}vk(k-2)-\frac13n_3$ (prisms) and $n_{12}=p_6$.
+
+\subsection{Paley 9 and Paley 9 minus an edge}\label{ss:paley}
+The $3\times3$ grid is the Paley graph of order~$9$. Lou and Murin~\cite[Theorem~2.1]{LM} proved that an
+$\srg(99,14,1,2)$ has no induced subgraph isomorphic to $K_3\times K_3$ minus an edge (in their words: if the graph
+contains the grid minus an edge as a subgraph, then it contains the grid as an induced subgraph). Reimbayev
+remarks that this ``should hold true for any $k$, which needs a strict proof'' \cite{Rei2}.
+
+\begin{lemma}\label{lem:minus}
+In an $\srg(v,k,1,2)$ the induced subgraphs isomorphic to $K_3\times K_3$ minus an edge are in bijection with
+\begin{enumerate}
+\item the pairs consisting of a line $M$ and an unordered pair of disjoint lines that are both parallel to $M$ and
+are joined to each other by exactly two edges;
+\item the prisms whose three apexes span exactly two edges, where the \emph{apexes} of a prism are the third
+points of the lines on its three edges that join the two triangles.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let the vertices of $K_3\times K_3$ be $(i,j)$ and let the missing edge join $(1,1)$ and $(1,2)$. The columns and
+the rows $2$ and $3$ are triangles, hence lines. For (i) take for $M$ the third column and for the pair the first
+two columns. Conversely, let $L=\{x_1,x_2,x_3\}$ and $L'=\{y_1,y_2,y_3\}$ be parallel to $M=\{a_1,a_2,a_3\}$ with
+$x_i\sim a_i\sim y_i$. An edge $x_iy_j$ with $i\ne j$ is impossible, since $x_i$ and $a_j$ would have the three
+common neighbours $a_i,x_j,y_j$. So two edges between $L$ and $L'$ are $x_iy_i$ for two values of $i$, and the
+nine vertices induce the required graph. For (ii) take the prism formed by rows $2$ and $3$; its apexes are the
+vertices of row $1$. Conversely, an apex of a prism is adjacent to no vertex of the prism outside its own rung
+(it would be a second common neighbour of two adjacent vertices), and the three apexes are distinct for the same
+reason; so the nine vertices induce the required graph when the apexes span exactly two edges.
+\end{proof}
+
+\begin{proposition}\label{prop:minus}
+None of $\G_1,\dots,\G_8$ has an induced subgraph isomorphic to $K_3\times K_3$ minus an edge. More precisely, in
+each of the eight graphs the three apexes of a prism span $3$ edges or none, and two disjoint lines parallel to a
+common line are joined by $0$ or $3$ edges, except in $\G_8$, where they can also be joined by exactly one edge.
+\end{proposition}
+\begin{proof}
+Verified by the supplement, with both counts of Lemma~\ref{lem:minus}. The prisms whose apexes span three edges
+are the prisms contained in a grid, six for each grid. The numbers of prisms with pairwise non-adjacent apexes are
+$0$, $0$, $432$, $648$, $486$, $486$, $432$, $756$ for $\G_1,\dots,\G_8$.
+\end{proof}
+
+So the statement of Lou and Murin extends from $k=14$ to all eight known graphs with $k=22$. We do not have a
+proof for general $k$; their proof uses a count that is special to $k=14$.
+
+Reimbayev also notes that if $n_3=0$ the graphs ``must be built of Paley~9 graphs as building blocks''
+\cite{Rei}. This does not distinguish the case $n_3=0$: in each of the eight graphs every line, hence every edge
+and every vertex, lies in an induced $3\times3$ grid. The numbers of grids on a line are given in
+Table~\ref{tab:lines}.
+
+\begin{table}[ht]
+\centering
+\caption{For each graph: the numbers $f(L)$ of lines parallel to a line, and the numbers of grids containing a
+line (value, with the number of lines as exponent).}
+\label{tab:lines}
+\begin{tabular}{lll}
+\toprule
+ & $f(L)$ & grids on a line\\
+\midrule
+$\G_1$ & $20^{891}$ & $10^{891}$\\
+$\G_2$ & $2^{240},\,4^{540},\,20^{111}$ & $1^{240},\,2^{540},\,10^{111}$\\
+$\G_3$ & $4^{162},\,8^{216},\,10^{432},\,20^{81}$ & $2^{162},\,4^{648},\,10^{81}$\\
+$\G_4$ & $8^{108},\,12^{486},\,14^{216},\,20^{81}$ & $4^{324},\,6^{486},\,10^{81}$\\
+$\G_5$ & $8^{243},\,10^{486},\,14^{162}$ & $4^{405},\,5^{486}$\\
+$\G_6$ & $2^{162},\,6^{108},\,8^{459},\,10^{108},\,14^{54}$ & $1^{162},\,3^{324},\,4^{405}$\\
+$\G_7$ & $2^{162},\,6^{81},\,8^{459},\,10^{189}$ & $1^{162},\,3^{324},\,4^{405}$\\
+$\G_8$ & $4^{162},\,6^{54},\,8^{162},\,9^{108},\,10^{270},\,12^{81},\,14^{54}$ & $2^{162},\,3^{324},\,4^{324},\,6^{81}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The \texorpdfstring{$t$}{t}-vertex condition}\label{ss:tvc}
+A graph satisfies the \emph{$t$-vertex condition} if, for every graph $\Theta$ on at most $t$ vertices with two
+distinguished vertices, the number of induced copies of $\Theta$ in which a given pair of vertices $x,y$ takes the
+distinguished positions depends only on whether $x$ and $y$ are equal, adjacent or non-adjacent. Rank~$3$ graphs
+satisfy it for all $t$, and it is conjectured that for sufficiently large $t$ only they do (Klin; see
+\cite{Pech}). Pech proved that the point graph of every partial quadrangle satisfies the $5$-vertex
+condition~\cite[Theorem~5.5]{Pech}. Hence all eight graphs satisfy the $5$-vertex condition.
+
+\begin{proposition}\label{prop:six}
+None of $\G_2,\dots,\G_8$ satisfies the $6$-vertex condition.
+\end{proposition}
+\begin{proof}
+Take for $\Theta$ the prism $K_3\times K_2$, with the distinguished vertices adjacent and in the same triangle. For
+an edge $\{x,y\}$ on the line $L$, the number of induced copies is the number $f(L)$ of lines parallel to $L$. By
+Table~\ref{tab:lines} it is not constant in $\G_2,\dots,\G_8$.
+\end{proof}
+
+So the seven new graphs are examples of graphs that satisfy the $5$-vertex condition and not the $6$-vertex
+condition, and they have no bearing on Klin's conjecture.
+
+\subsection{VC-dimension}\label{ss:vc}
+Byrne, Byrne and Cioab\u{a}~\cite{BBC} define the \emph{VC-dimension} of a graph as the largest size of a set $S$
+of vertices that is \emph{shattered} by the neighbourhoods: every subset of $S$ is of the form $N(v)\cap S$ for
+some vertex $v$. They ask for two strongly regular graphs with the same parameters and different VC-dimensions
+\cite[Problem~41]{BBC}. In our family there are none:
+
+\begin{proposition}\label{prop:vc}
+Every $\srg(v,k,1,2)$ with $v>9$ has VC-dimension exactly $3$.
+\end{proposition}
+\begin{proof}
+Let $S$ be a shattered set of size $4$ and $a,b\in S$. The four subsets of $S$ containing $a$ and $b$ are the
+traces of four distinct common neighbours of $a$ and $b$, but two vertices have at most two common neighbours
+(this is \cite[Proposition~31(3)]{BBC}). So the VC-dimension is at most $3$. Now let $t$ be a vertex and $a,b,c$
+neighbours of $t$ on three different lines; this is possible as $n\ge3$. Let $p_{ab}$ be the second common
+neighbour of the non-adjacent vertices $a,b$. The vertices $t$ and $p_{ab}$ are not adjacent, because they have the two common neighbours $a,b$. Hence
+$p_{ab}$ is not adjacent to $c$: otherwise $t$ and $p_{ab}$ would have the three common neighbours $a,b,c$. So $t$ has trace $\{a,b,c\}$ and $p_{ab}$ has trace
+$\{a,b\}$; a neighbour of $a$ other than $t,p_{ab},p_{ac}$ has trace $\{a\}$; and $a$ itself has the empty trace.
+By symmetry $\{a,b,c\}$ is shattered.
+\end{proof}
+
+The $3\times3$ grid has VC-dimension~$2$.
+
+\section{The \texorpdfstring{$\F_3$}{F3}-structure}\label{sec:affine}
+
+\subsection{Line-null functions}
+Let $\G$ be an $\srg(v,k,1,2)$ and let $K=K(\G)$ be the space of functions $\varphi\colon V\to\F_3$ whose values on
+every line sum to zero. The constants are in $K$. A function in $K$ is either constant on a line or takes all three
+values on it.
+
+\begin{lemma}\label{lem:spec}
+Let $\varphi\in K$, let $\omega=e^{2\pi i/3}$, and for a vertex $x$ let $t_\varphi(x)$ be the number of lines
+through $x$ on which $\varphi$ is constant. Then $(A\,\omega^{\varphi})(x)=(3t_\varphi(x)-n)\,\omega^{\varphi(x)}$
+for every $x$.
+\end{lemma}
+\begin{proof}
+A line through $x$ on which $\varphi$ is constant contributes $2\omega^{\varphi(x)}$ to the sum over the neighbours
+of $x$. Any other line contributes $\omega^{\varphi(x)+1}+\omega^{\varphi(x)+2}=-\omega^{\varphi(x)}$.
+\end{proof}
+
+\begin{definition}
+An \emph{affine embedding} of $\G$ is a bijection $\iota\colon V\to\F_3^m$ that maps every line onto an affine
+line, that is, onto three points with sum zero. $\G$ is \emph{$\F_3$-affine} if it has an affine embedding.
+\end{definition}
+
+The coordinates of an affine embedding lie in $K$, and together with the constant $1$ they are linearly
+independent, because $\iota$ is onto. So $\dim K\ge m+1$, and if $\dim K=m+1$ then every affine embedding is
+obtained from $\iota$ by an affine transformation. An $\F_3$-affine graph has $v=3^m$, so in our family
+$v\in\{9,243\}$. For an affine embedding and a vertex $x$ let $\mathcal D(x)\subset\PG(m-1,3)$ be the set of the
+directions of the $n$ lines through $x$; these are $n$ distinct points.
+
+\begin{proposition}\label{prop:avg}
+Let $\iota$ be an affine embedding of an $\srg(3^m,2n,1,2)$, let $h$ be a non-zero linear form on $\F_3^m$, and let
+$\tau_h$ be the average over the vertices $x$ of the number of points of $\mathcal D(x)$ in the hyperplane $h=0$.
+Then
+\[
+\frac{n+s}3\ \le\ \tau_h\ \le\ \frac{n+r}3 ,
+\]
+with equality on the left (right) if and only if $\omega^{h\circ\iota}$ is an eigenvector for $s$ (for $r$).
+\end{proposition}
+\begin{proof}
+Put $\varphi=h\circ\iota\in K$ and $F=\omega^{\varphi}$. Then $t_\varphi(x)$ is the number of points of
+$\mathcal D(x)$ with $h=0$, and by Lemma~\ref{lem:spec} $\langle F,AF\rangle=\sum_x(3t_\varphi(x)-n)=v(3\tau_h-n)$.
+As $\iota$ is a bijection and $h\ne0$, $F$ is orthogonal to the constants and $\langle F,F\rangle=v$, so
+$s\le3\tau_h-n\le r$.
+\end{proof}
+
+For $v=243$ the bounds are $2\le\tau_h\le5$. If $\mathcal D(x)=\mathcal D$ does not depend on $x$, the graph is
+$\Cay(\F_3^m,\pm\mathcal D)$ and the proposition says that every hyperplane meets $\mathcal D$ in $(n+s)/3$ or
+$(n+r)/3$ points: this is the classical correspondence between strongly regular translation graphs and
+two-intersection sets~\cite{CK}. Proposition~\ref{prop:avg} is a version ``on average'' that remains valid when
+the direction set varies.
+
+\begin{lemma}\label{lem:transl}
+Let $\G=\Cay(\F_3^m,E)$ be a graph with $\lambda=1$, $\mu=2$. Then the lines of $\G$ are the affine lines
+$\{x,x+d,x-d\}$, $d\in E$, and every two intersecting lines lie in a grid.
+\end{lemma}
+\begin{proof}
+For $d\in E$ the vertex $-d$ is a common neighbour of $0$ and $d$, since $-d-d=d$. So the line through $0$ and $d$
+is $\{0,d,-d\}$. Let $d,e\in E$ with $e\ne\pm d$. If $d+e\in E$ then $d$ and $-e$ are adjacent neighbours of
+$0$, so $-e=-d$, a contradiction; likewise $d-e\notin E$. Hence the plane $\langle d,e\rangle$ induces a
+$3\times3$ grid containing the lines $\{0,\pm d\}$ and $\{0,\pm e\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}]
+The files \code{f3coords/*.F3coords} give, for each graph, a point of $\F_3^5$ for each vertex; the supplement
+checks that the map is a bijection and that all $891$ lines have sum zero. For $\G_5,\dots,\G_8$ we have $\dim K=6$
+(Table~\ref{tab:inv}), which gives uniqueness. The last statement is Corollary~\ref{cor:ab}(iv) below.
+\end{proof}
+
+For the cyclic covers the embedding is visible. For a voltage assignment $b$ on $\BH$, the identification
+of the vertex $(x,s)$ of $\G_b$ with the point $(x,s)\in\F_3^5$ is an affine embedding if and only if
+$b(x,-d)=-b(x,d)$ for all $x$ and $d$: the fibres are affine lines, and the three vertices of any other line are
+$(x,s)$, $(x+d,s+b(x,d))$, $(x-d,s+b(x,-d))$. This holds for $\G_1$, $\G_2$ and $\G_4$ by the formulas of
+Section~\ref{sec:eight}, because $c$ and $\varepsilon_x$ are odd functions of $d$. The coordinates supplied for
+$\G_1,\dots,\G_4$ are the numbering of the files, read in base~$3$.
+
+In the supplied coordinates the numbers of distinct direction sets $\mathcal D(x)$ are $1$, $31$, $81$, $2$ for
+$\G_1,\dots,\G_4$, and $3$, $6$, $6$, $4$ for $\G_5,\dots,\G_8$, where they do not depend on the choice of the
+embedding. So the direction set, which is constant for a linear representation, turns from point to point.
+
+
+\section{Arithmetic of the family}\label{sec:arith}
+
+The constructions that produce graphs of the family from groups stop at $v\in\{9,243\}$, the two orders that
+are powers of~$3$. For regular spreads this is Proposition~\ref{prop:arith}. For Cayley graphs of abelian groups it
+is a special case of the theorem of Arasu, Jungnickel, Ma and Pott~\cite{AJMP}. For $\lambda=1$ there is a very
+short direct argument, which we include because it also identifies the group; we claim no novelty for the
+conclusion on $v$.
+
+\begin{lemma}\label{lem:ab}
+Let $\G=\Cay(G,E)$ be a connected Cayley graph of an abelian group $G$ in which every edge lies on exactly one
+triangle. Then $G$ is an elementary abelian $3$-group, and the triangles are the cosets of the subgroups
+$\langle d\rangle$, $d\in E$.
+\end{lemma}
+\begin{proof}
+We write $G$ additively. Let $\{0,d,e\}$ be a triangle, so $d,e,e-d\in E$. The translation by $-d$ maps it to the
+triangle $\{-d,0,e-d\}$, and the automorphism $x\mapsto-x$ maps it to the triangle $\{0,-d,-e\}$. Both contain the
+edge $\{0,-d\}$, so $e-d=-e$, that is, $d=2e$. By symmetry $e=2d$. Hence $3d=0$ and $e=-d$. So every element of $E$
+has order $3$, and $E$ generates $G$ because $\G$ is connected.
+\end{proof}
+
+\begin{corollary}\label{cor:ab}
+Let $\G$ be a Cayley graph of an abelian group $G$, with $\lambda=1$ and $\mu=2$. Then
+\begin{enumerate}
+\item $G\cong\F_3^m$ and $v\in\{9,243\}$ \textup{(}a special case of \cite{AJMP}\textup{)};
+\item every two intersecting lines of $\G$ lie in a grid, and every line is flat;
+\item if $v=243$ then $\G$ is BvLS;
+\item none of $\G_2,\dots,\G_8$ is a Cayley graph of an abelian group.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) is Lemma~\ref{lem:ab} and the list of Section~\ref{sec:prelim}. (ii) is Lemma~\ref{lem:transl} and
+Lemma~\ref{lem:flat}. (iii) By (i) and Lemma~\ref{lem:transl}, $\G=\Cay(\F_3^5,\pm S)$ for a set $S$ of $11$ vectors,
+and the argument of Section~\ref{ss:bvls} shows that $S$ is the set of columns of a parity-check matrix of a perfect
+ternary $[11,6,5]$ code. By Pless's theorem~\cite{Pl} this code is monomially equivalent to the ternary Golay code,
+so $S$ is mapped onto the set $S$ of Section~\ref{ss:bvls} by a linear map, up to signs. (iv) In $\G_2,\dots,\G_8$
+not every line is flat (Table~\ref{tab:sym}).
+\end{proof}
+
+Statement (iii) is certainly known; compare the tables of two-weight codes and caps in \cite[\S7.1, \S8.7.1]{BvM}.
+
+The prime $7$ divides $\Delta$ exactly for the three open parameter sets, and these are exactly the sets for which
+$v$ is not a power of $3$. This can be read off the table of Section~\ref{sec:prelim}. The following elementary
+statement explains the coincidence without the list.
+
+\begin{proposition}\label{prop:seven}
+Let $n\ge1$, $v=2n^2+1$ and $\Delta^2=8n-7$. If $7\mid\Delta$, then $v$ is not a power of $3$.
+\end{proposition}
+\begin{proof}
+If $7\mid\Delta$ then $7\mid 8n$, so $7\mid n$ and $v\equiv1\pmod 7$. Suppose $v=3^m$. The order of $3$ modulo $7$
+is $6$, so $m=2j$ is even, and $2n^2=(3^j-1)(3^j+1)$. Write $3^j-1=2a$, $3^j+1=2b$; then $b=a+1$ and $n^2=2ab$, so
+one of $a,b$ is a square and the other is twice a square. If $b=2e^2$, then $3^j=(2e-1)(2e+1)$ is a product of
+two powers of $3$ that differ by $2$, so $e=1$, $j=1$ and $n=2$. If $a=2e^2$, then $3^j=4e^2+1\equiv1\pmod4$, so
+$j$ is even and $3^j$ is a square that exceeds the square $(2e)^2$ by $1$; this forces $e=0$ and $n=0$. Neither
+is compatible with $7\mid n$, $n\ge1$.
+\end{proof}
+
+By a theorem of Ljunggren the equation $2n^2+1=3^m$ has only the solutions $n=1,2,11$ in positive integers
+(see~\cite{LL}); these are exactly $\Delta=1,3,9$.
+
+\section{Switching}\label{sec:switch}
+
+The construction of $\G_2$ in Section~\ref{ss:twin} replaces the subgraph induced on the far vertices of a
+triangle. It is not a Godsil--McKay switching; for these parameters there is none.
+
+\begin{proposition}\label{prop:gm}
+Let $\G$ be an $\srg(v,k,1,2)$ with $k\in\{14,22,112,994\}$. Then $\G$ has no set $C$ of $2m\ge4$ vertices that
+induces a regular subgraph and is such that every vertex outside $C$ has $0$, $m$ or $2m$ neighbours in $C$.
+\end{proposition}
+\begin{proof}
+Let $C$ induce a $d$-regular graph and fix $a\in C$. Each of the $k-d$ neighbours of $a$ outside $C$ has at least
+$m-1$ neighbours in $C\setminus\{a\}$. A vertex $x\in C\setminus\{a\}$ has at most one common neighbour with $a$ if
+$x\sim a$ and at most two otherwise. Counting pairs gives
+\[
+(k-d)(m-1)\le d+2(2m-1-d),\qquad\text{that is,}\qquad (k-4)m-(k-2)\le d(m-2).
+\]
+For $m=2$ this gives $k\le6$. For $m\ge3$ it gives $d>k-4$, so at most $6m$ edges leave $C$. On the other hand the
+number of edges leaving a set of $c$ vertices of a $k$-regular graph with second largest eigenvalue $r$ is at least
+$(k-r)c(v-c)/v$. Hence $2m\ge v(1-3/(k-r))$, which gives $m\ge36$, $102$, $3045$ and $246\,240$ for
+$k=14,22,112,994$. In every case $m>k$, so no outside vertex has $m$ or $2m$ neighbours in $C$, and no edge leaves
+$C$. Then $C$ is the whole vertex set, which has odd size.
+\end{proof}
+
+A switching set with $m=1$ exists trivially and only relabels the graph. The proposition therefore says that
+Godsil--McKay switching with one switching set never produces a new graph in this family.
+
+\begin{computation}[reported; not repeated for this paper]\label{comp:types}
+Apply the construction of Section~\ref{ss:twin} to a line $T$ of $\G_2$, that is, look for all strongly regular
+graphs that agree with $\G_2$ outside the pairs of far vertices of $T$. The lines of $\G_2$ fall into five types
+according to the values of $g$ on their vertices: $(55,55,55)$, one line; $(19,19,55)$, $30$ lines; $(19,19,19)$,
+$20$ lines; $(13,13,19)$, $540$ lines; $(13,13,13)$, $300$ lines. An earlier computation of the author found, for
+one line of each type: for the line of type $(55,55,55)$ the completions are $\G_2$ and BvLS; for the other four
+types the only completion is $\G_2$. A second computation found the same for a line with $2$ and for a line with
+$4$ parallel lines.
+\end{computation}
+
+So, as far as these computations go, far switching at one triangle leads from BvLS only to $\G_2$ and from
+$\G_2$ only back to BvLS. They leave a gap: the type $(13,13,13)$ contains lines of two kinds, $60$ flat lines
+of the regular spread and $240$ lines with two parallel lines, and it was not noted whether both kinds were
+treated.
+
+\section{Reported computations}\label{sec:record}
+
+The graphs were found in the course of a larger computational exploration, carried out with the assistance of AI
+systems. That exploration produced several classification statements, obtained with SAT solvers (CaDiCaL,
+CryptoMiniSat), with special-purpose search programs, and with integer programming. None of them was repeated or
+independently checked for this paper, and the programs are not part of the supplement. We state them as reports of
+computations, not as theorems; they explain how the graphs were found and motivate the questions of
+Section~\ref{sec:open}.
+
+\begin{enumerate}
+\item[(R1)] \emph{Cyclic covers.} An exhaustive search over all voltage assignments on $\BH$ satisfying (T) and (L)
+($4.6\cdot10^{10}$ nodes) found $2308$ solutions in a fixed gauge; an orbit count under $\Aut(\BH)\times\{\pm1\}$,
+with $|\Aut(\BH)|=233\,280$, assigns all of them to $\G_1,\dots,\G_4$ ($4+324+1620+360$). So, according to this
+computation, an $\srg(243,22,1,2)$ with a cyclic regular spread is one of $\G_1,\dots,\G_4$.
+\item[(R2)] \emph{Non-cyclic covers.} A SAT computation, whose solver verdicts have machine-checked DRAT
+certificates but whose encoding was not independently re-implemented, reports that every regular spread of an
+$\srg(243,22,1,2)$ is cyclic. Together with (R1) this would mean that $\G_1,\dots,\G_4$ are the only graphs with a
+regular spread.
+\item[(R3)] \emph{Semiregular $\Z_3^4$.} A SAT census, completed by a trace argument for the case of $4$ neighbours
+inside each orbit (which uses (R1)), reports that an $\srg(243,22,1,2)$ with a semiregular elementary abelian
+group of order $81$ is $\G_1$, $\G_4$ or $\G_5$.
+\item[(R4)] \emph{Induced folded Hamming graphs.} By Proposition~\ref{prop:fold} below, the attachment of an
+induced $H(5,3)/\langle11111\rangle$ is forced. An exhaustive search over the remaining adjacencies reports that an
+$\srg(243,22,1,2)$ containing such an induced subgraph is one of the seven graphs
+$\G_1,\G_3,\G_4,\G_5,\G_6,\G_7,\G_8$; it was also reported that $\G_2$ does not contain one.
+\item[(R5)] \emph{A line with its neighbourhood.} An $\srg(243,22,1,2)$ containing a line together with its $60$
+neighbours, attached as in BvLS, is reported to be $\G_1$ or $\G_2$ (this strengthens
+Computation~\ref{comp:two}).
+\item[(R6)] \emph{Hoffman cocliques.} The Hoffman bound for cocliques is $45$. BvLS has cocliques of size $45$;
+one is in the supplement and is checked by the verifier. For $\G_2,\dots,\G_8$ it was found that no such
+coclique exists: by an exact constraint solver for $\G_2,\G_3,\G_4$, by exhaustive search for $\G_2$ and $\G_5$,
+and for $\G_6,\G_7,\G_8$ only by floating-point integer programming, which is not a certificate.
+\item[(R7)] \emph{Trades.} In suitable labellings, $\G_1$ and $\G_4$, and also $\G_4$ and $\G_5$, differ only in
+the adjacencies inside one set of $81$ vertices; more generally the seven graphs other than $\G_2$ are reported to
+be connected by such exchanges on $81$ vertices. (That $\G_5$ and $\G_6$ differ only inside $162$ vertices, and
+$\G_6,\G_7,\G_8$ only inside $81$, is visible in Section~\ref{ss:trades}.)
+\item[(R8)] \emph{Asymmetric graphs.} No $\srg(243,22,1,2)$ with trivial automorphism group was found. Every
+search that kept a set of at least $54$ structured or $55$ random vertices of a known graph, with their
+neighbourhoods, returned only known graphs.
+\end{enumerate}
+
+The one ingredient of (R4) that has a short proof is the following.
+
+\begin{proposition}\label{prop:fold}
+Let $X=\Cay(\F_3^4,\pm\{0001,0010,0100,1000,1111\})$, and let $\G$ be an $\srg(243,22,1,2)$ containing $X$ as an
+induced subgraph on a set $R$ of $81$ vertices. Then every vertex outside $R$ has exactly $6$ neighbours in $R$, and
+the adjacency between $R$ and its complement is determined by $X$ up to the names of the outside vertices.
+\end{proposition}
+\begin{proof}
+In $X$ every edge $\{g,g+d\}$ lies on the triangle $\{g,g+d,g-d\}$, and two non-adjacent vertices have $0$ or $2$
+common neighbours (if $d$ is a common neighbour of $0$ and $y$, then so is $y-d\ne d$); there are $1215$ pairs of
+the first kind (checked by the supplement). For a vertex $f\notin R$ let $S(f)=N(f)\cap R$. Two adjacent vertices of
+$R$ have their common neighbour in $R$, so $S(f)$ is a coclique of $X$. Two non-adjacent vertices of $R$ have $2$
+common neighbours in $\G$, both in $R$ or both outside. So any two vertices of $S(f)$ have no common neighbour in
+$X$, and each of the $1215$ pairs without common neighbour in $X$ lies in exactly two sets $S(f)$. Every vertex of
+$R$ has $12$ neighbours outside $R$. Hence, over the $162$ outside vertices,
+$\sum|S(f)|=972$ and $\sum\binom{|S(f)|}2=2430$, so $\sum|S(f)|^2=5832=162\cdot6^2$ and $|S(f)|=6$ for all $f$. Two
+outside vertices cannot have the same set $S(f)$, since they have at most two common neighbours. The graph on $R$
+whose edges are the $1215$ pairs has exactly $162$ cliques of size $6$ (checked by the supplement). So $f\mapsto S(f)$ is a
+bijection onto these cliques.
+\end{proof}
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+Is every strongly regular graph with parameters $(243,22,1,2)$ isomorphic to one of $\G_1,\dots,\G_8$? Is there one
+with trivial automorphism group?
+\end{question}
+We have no reason to believe that the list is complete. All eight graphs were found by methods that impose
+symmetry or keep a large part of a known graph, and the trades of Section~\ref{ss:trades} lowered the symmetry
+step by step ($2916$, then $108$).
+
+\begin{question}
+Are $\G_1,\dots,\G_4$ the only strongly regular graphs with parameters $(243,22,1,2)$ that have a regular spread?
+Equivalently, are there exactly four distance-regular graphs with intersection array $\{20,18,4,1;1,2,18,20\}$?
+\end{question}
+The reported computations (R1) and (R2) say yes. An independent verification, or a proof that every regular spread
+is cyclic, would settle it.
+
+\begin{question}
+Is every strongly regular graph with $\lambda=1$, $\mu=2$ $\F_3$-affine?
+\end{question}
+A positive answer would imply that $v$ is a power of $3$, and so would exclude the parameters $(99,14,1,2)$,
+$(6273,112,1,2)$ and $(494019,994,1,2)$. The evidence is weak: it holds for the nine known graphs, but each of them
+was constructed from objects that live in an affine space over $\F_3$. A more accessible test case is
+$v=243$: is there an $\srg(243,22,1,2)$ that is not $\F_3$-affine? A first step would be to decide whether
+$\dim K(\G)\ge2$ for every graph of the family, that is, whether the $\F_3$-rank of the vertex--line incidence
+matrix is always less than $v-1$.
+
+\begin{question}
+Is $K_3\times K_3$ minus an edge a forbidden induced subgraph of every $\srg(v,k,1,2)$? Can the three apexes of a
+prism span exactly one edge?
+\end{question}
+For $k=14$ the first question is answered by Lou and Murin~\cite{LM}, and for the eight graphs both answers are
+those of Proposition~\ref{prop:minus}.
+
+\begin{question}
+Is BvLS the only $\srg(243,22,1,2)$ with a coclique of size $45$?
+\end{question}
+
+\section{Data and verification}\label{sec:data}
+
+The supplement is deposited at \url{https://doi.org/10.5281/zenodo.25077279}. It contains: the eight edge lists (\code{graphs/}, vertices $0,\dots,242$, one edge per line); the
+affine coordinates (\code{f3coords/}); the labelling \code{gamma3\_cover\_labels.txt}; a Hoffman coclique of BvLS;
+the programs \code{hexagons.c} and \code{induced\_cycles.c}; and the verifier \code{verify\_eight.py}. The verifier needs only Python~3 and
+checks, for each graph: the parameters on all $29\,403$ pairs of vertices; the entries of Table~\ref{tab:inv} and
+the flat lines of Table~\ref{tab:sym}; that the constructions of Section~\ref{sec:eight} give exactly the edge
+lists; conditions (T) and (L) for the four voltage assignments; the automorphism $\sigma$ of
+Proposition~\ref{prop:g5}; the affine embeddings and the numbers of direction sets; the coclique; the two
+finite facts used in Proposition~\ref{prop:fold}; and the tests of Section~\ref{sec:hex}, except the numbers of
+$5$- and $7$-cycles, which are computed by \code{induced\_cycles.c}. It does \emph{not} compute automorphism groups. The orders and
+orbits in Table~\ref{tab:sym} were obtained with nauty~\cite{nauty} and, independently, with bliss~\cite{bliss} and
+with a separate program; the three agree.
+
+\section*{Use of AI systems}
+This work was carried out with substantial assistance from AI systems (Claude, Anthropic), used for exploration,
+derivations, programming, checking and the preparation of the manuscript. The author directed the work and takes
+full responsibility for its content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJMP} K.~T.~Arasu, D.~Jungnickel, S.~L.~Ma and A.~Pott, Strongly regular Cayley graphs with
+$\lambda-\mu=-1$, \emph{J. Combin. Theory Ser.~A} \textbf{67} (1994), 116--125.
+
+\bibitem{BvLS} E.~R.~Berlekamp, J.~H.~van Lint and J.~J.~Seidel, A strongly regular graph derived from the perfect
+ternary Golay code, in: J.~N.~Srivastava (ed.), \emph{A Survey of Combinatorial Theory}, North-Holland, Amsterdam,
+1973, pp.~25--30.
+
+\bibitem{BR} A.~V.~Bondarenko and D.~V.~Radchenko, On a family of strongly regular graphs with $\lambda=1$,
+\emph{J. Combin. Theory Ser.~B} \textbf{103} (2013), 521--531.
+
+\bibitem{Btab} A.~E.~Brouwer, \emph{Parameters of strongly regular graphs}, online tables,
+\url{https://aeb.win.tue.nl/graphs/srg/srgtab.html} (accessed December 2026).
+
+\bibitem{BCN} A.~E.~Brouwer, A.~M.~Cohen and A.~Neumaier, \emph{Distance-Regular Graphs}, Springer, Berlin, 1989.
+
+\bibitem{BH} A.~E.~Brouwer and W.~H.~Haemers, Structure and uniqueness of the $(81,20,1,6)$ strongly regular graph,
+\emph{Discrete Math.} \textbf{106/107} (1992), 77--82.
+
+\bibitem{BvM} A.~E.~Brouwer and H.~Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia of Mathematics and
+its Applications 182, Cambridge University Press, Cambridge, 2022.
+
+\bibitem{BBC} I.~Byrne, J.~Byrne and S.~M.~Cioab\u{a}, The VC-dimension of strongly regular graphs, preprint,
+arXiv:2609.10330 (2026).
+
+\bibitem{CK} R.~Calderbank and W.~M.~Kantor, The geometry of two-weight codes, \emph{Bull. London Math. Soc.}
+\textbf{18} (1986), 97--122.
+
+\bibitem{Cam} P.~J.~Cameron, Partial quadrangles, \emph{Quart. J. Math. Oxford Ser.~(2)} \textbf{26} (1975), 61--73.
+
+\bibitem{Con} J.~H.~Conway, Five \$1,000 problems (update 2017), On-Line Encyclopedia of Integer Sequences,
+\url{https://oeis.org/A248380/a248380.pdf}.
+
+\bibitem{Zen} D.~Djematene, Strongly regular graphs: the automorphism group of a Conway $99$-graph, new graphs with
+parameters $(243,22,1,2)$, and a $2$-adic feasibility condition, data and programs, version~1.0, Zenodo, October
+2026, \url{https://doi.org/10.5281/zenodo.23305123}.
+
+\bibitem{HT} W.~H.~Haemers and V.~D.~Tonchev, Spreads in strongly regular graphs, \emph{Des. Codes Cryptogr.}
+\textbf{8} (1996), 145--157.
+
+\bibitem{bliss} T.~Junttila and P.~Kaski, Engineering an efficient canonical labeling tool for large and sparse
+graphs, in: \emph{Proc. Ninth Workshop on Algorithm Engineering and Experiments (ALENEX)}, SIAM, 2007, pp.~135--149.
+
+\bibitem{KMMS} K.~Kutnar, D.~Maru\v{s}i\v{c}, \v{S}.~Miklavi\v{c} and P.~\v{S}parl, Strongly regular tri-Cayley
+graphs, \emph{European J. Combin.} \textbf{30} (2009), 822--832.
+
+\bibitem{LL} M.-G.~Leu and G.-W.~Li, The Diophantine equation $2x^2+1=3^n$, \emph{Proc. Amer. Math. Soc.}
+\textbf{131} (2003), 3643--3645.
+
+\bibitem{LM} S.~Lou and M.~Murin, On the strongly regular graph of parameters $(99,14,1,2)$, manuscript,
+PRIMES-USA program of MIT (undated).
+
+\bibitem{Mak} A.~A.~Makhnev, On strongly regular graphs with $\lambda=1$, \emph{Mat. Zametki} \textbf{44} (1988),
+667--672; English transl.\ \emph{Math. Notes} \textbf{44} (1988), 847--850.
+
+\bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.}
+\textbf{60} (2014), 94--112.
+
+\bibitem{Pech} C.~Pech, On highly regular strongly regular graphs, \emph{Algebr. Comb.} \textbf{4} (2021),
+843--878; arXiv:1404.7716.
+
+\bibitem{Pl} V.~Pless, On the uniqueness of the Golay codes, \emph{J. Combinatorial Theory} \textbf{5} (1968),
+215--228.
+
+\bibitem{Rei} R.~Reimbayev, The lower bound for number of hexagons in strongly regular graphs with parameters
+$\lambda=1$ and $\mu=2$, preprint, arXiv:2409.10620 (2024).
+
+\bibitem{Rei2} R.~Reimbayev, The subgraphs of order six of the family of strongly regular graphs with parameters
+$\lambda=1$ and $\mu=2$, preprint, arXiv:2508.03377 (2025).
+
+\bibitem{Rei3} R.~Reimbayev, Hamiltonian subgraphs of order seven in $\mathrm{srg}(n,k,1,2)$, preprint,
+arXiv:2511.06572 (2025).
+
+\bibitem{Zaw} S.~S.~Zaw, On strictly Deza graphs derived from the Berlekamp--Van Lint--Seidel graph, preprint,
+arXiv:1907.02800 (2020).
+
+\end{thebibliography}
+\end{document}

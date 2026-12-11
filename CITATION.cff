@@ -6,9 +6,9 @@ authors:
   - family-names: Djematene
     given-names: Dilan
     orcid: "https://orcid.org/0009-0009-2947-7746"
-version: v1.0
-date-released: 2026-10-11
-doi: 10.5281/zenodo.23305123
+version: v1.1
+date-released: 2026-12-11
+doi: 10.5281/zenodo.23305122
 license: CC-BY-4.0
 repository-code: "https://github.com/amazing-source/strongly-regular-graphs-research"
 identifiers:
